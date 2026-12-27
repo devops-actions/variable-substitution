@@ -19,15 +19,13 @@ jobs:
         matrix:
           # `platform` gives the check a stable name, so the required checks in the
           # branch ruleset don't change when a runner label changes. `os` is the
-          # runner. macOS uses Intel because the arm64 pool (macos-latest) often
-          # cannot assign a runner within 15 minutes.
+          # runner. No macOS: the code only branches on Windows or not, so Linux
+          # covers it, and hosted macOS runners are often not assigned in time.
           include:
             - platform: windows
               os: windows-latest
             - platform: linux
               os: ubuntu-latest
-            - platform: macos
-              os: macos-15-intel
         fail-fast: false
     steps:
 
@@ -38,7 +36,7 @@ jobs:
         git config --global core.symlinks false
 
     - name: 'Checking out repo code'
-      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      uses: actions/checkout@v7.0.1
 
     - name: 'Check for symlinks'
       if: runner.os == 'Linux'
@@ -58,7 +56,7 @@ jobs:
           Remove-Item -Path node_modules -Recurse -Force
         }
 
-    - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+    - uses: actions/setup-node@v7.1.0
       with:
         node-version: 24
 
@@ -133,15 +131,13 @@ jobs:
         matrix:
           # `platform` gives the check a stable name, so the required checks in the
           # branch ruleset don't change when a runner label changes. `os` is the
-          # runner. macOS uses Intel because the arm64 pool (macos-latest) often
-          # cannot assign a runner within 15 minutes.
+          # runner. No macOS: the code only branches on Windows or not, so Linux
+          # covers it, and hosted macOS runners are often not assigned in time.
           include:
             - platform: windows
               os: windows-latest
             - platform: linux
               os: ubuntu-latest
-            - platform: macos
-              os: macos-15-intel
     steps:
 
     - name: Enable long paths for Windows
@@ -151,7 +147,7 @@ jobs:
         git config --global core.symlinks false
 
     - name: 'Checking out repo code'
-      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      uses: actions/checkout@v7.0.1
     
     - name: Test the local action
       uses: ./ # Uses an action in the root directory

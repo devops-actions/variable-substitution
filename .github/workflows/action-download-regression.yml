@@ -29,7 +29,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - run: node --test scripts/action-download.test.mjs
@@ -47,8 +47,6 @@ jobs:
         include:
           - platform: linux
             os: ubuntu-latest
-          - platform: macos
-            os: macos-15-intel
           - platform: windows
             os: windows-2025
     steps:
@@ -58,7 +56,7 @@ jobs:
         run: |
           git config --global core.longpaths true
           git config --global core.symlinks false
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - name: Create fixture
