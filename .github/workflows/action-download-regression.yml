@@ -47,8 +47,6 @@ jobs:
         include:
           - platform: linux
             os: ubuntu-latest
-          - platform: macos
-            os: macos-15-intel
           - platform: windows
             os: windows-2025
     steps:

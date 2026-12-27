@@ -19,15 +19,13 @@ jobs:
         matrix:
           # `platform` gives the check a stable name, so the required checks in the
           # branch ruleset don't change when a runner label changes. `os` is the
-          # runner. macOS uses Intel because the arm64 pool (macos-latest) often
-          # cannot assign a runner within 15 minutes.
+          # runner. No macOS: the code only branches on Windows or not, so Linux
+          # covers it, and hosted macOS runners are often not assigned in time.
           include:
             - platform: windows
               os: windows-latest
             - platform: linux
               os: ubuntu-latest
-            - platform: macos
-              os: macos-15-intel
         fail-fast: false
     steps:
 
@@ -133,15 +131,13 @@ jobs:
         matrix:
           # `platform` gives the check a stable name, so the required checks in the
           # branch ruleset don't change when a runner label changes. `os` is the
-          # runner. macOS uses Intel because the arm64 pool (macos-latest) often
-          # cannot assign a runner within 15 minutes.
+          # runner. No macOS: the code only branches on Windows or not, so Linux
+          # covers it, and hosted macOS runners are often not assigned in time.
           include:
             - platform: windows
               os: windows-latest
             - platform: linux
               os: ubuntu-latest
-            - platform: macos
-              os: macos-15-intel
     steps:
 
     - name: Enable long paths for Windows

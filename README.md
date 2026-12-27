@@ -53,7 +53,7 @@ symlinks, even on Windows or after `npm ci` has replaced the CLI shims. Set
 or executing its code. This check fails if the published tree contains symlinks.
 
 The **Action download regression** workflow checks out the workflow's revision
-and runs its action with `uses: ./` on Ubuntu latest, macOS, and Windows 2025.
+and runs its action with `uses: ./` on Ubuntu latest and Windows 2025.
 For pull requests, this tests GitHub's PR merge revision; push and manual runs
 test the triggering revision. Each job asserts nested JSON substitution and
 preservation of an unrelated key without installing or rebuilding dependencies.
