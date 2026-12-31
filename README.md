@@ -45,18 +45,26 @@ jobs:
  ```
 # Contributing
 
+## Building
+
+The action runs `dist/index.js`, a single file that holds the compiled source and
+its dependencies. `node_modules` is not committed. After changing `src/` or a
+dependency, run `npm ci` and `npm run build`, and commit the changes in `lib/` and
+`dist/`. CI fails when they do not match the source.
+
 ## Action download regression
 
 `node --test scripts/action-download.test.mjs` checks the committed Git tree for
-symlinks, even on Windows or after `npm ci` has replaced the CLI shims. Set
+symlinks, even on Windows, and checks that the file `action.yml` runs is committed. Set
 `ACTION_TEST_REF` to a fetched commit to check that tree without checking it out
-or executing its code. This check fails if the published tree contains symlinks.
+or executing its code.
 
 The **Action download regression** workflow checks out the workflow's revision
 and runs its action with `uses: ./` on Ubuntu latest and Windows 2025.
 For pull requests, this tests GitHub's PR merge revision; push and manual runs
-test the triggering revision. Each job asserts nested JSON substitution and
-preservation of an unrelated key without installing or rebuilding dependencies.
+test the triggering revision. Each job asserts substitution in a JSON,
+YAML and XML file and preservation of an unrelated key in each, without installing
+or rebuilding dependencies.
 Local execution does not exercise remote archive staging, so the separate
 published-tree check guards against the symlinks that caused staging failures.
 

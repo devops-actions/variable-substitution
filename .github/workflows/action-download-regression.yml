@@ -5,7 +5,7 @@ on:
     paths:
       - '.github/workflows/action-download-regression.yml'
       - 'scripts/action-download.test.mjs'
-      - 'node_modules/**'
+      - 'dist/**'
       - 'action.yml'
       - 'src/**'
       - 'lib/**'
@@ -13,7 +13,7 @@ on:
     paths:
       - '.github/workflows/action-download-regression.yml'
       - 'scripts/action-download.test.mjs'
-      - 'node_modules/**'
+      - 'dist/**'
       - 'action.yml'
       - 'src/**'
       - 'lib/**'
@@ -74,16 +74,27 @@ jobs:
         run: |
           New-Item -ItemType Directory -Path app/sub -Force | Out-Null
           '{"Logging":{"Level":"x"},"ConnectionStrings":{"Db":"old"}}' | Set-Content -Path app/sub/appsettings.json -Encoding utf8NoBOM
+          "Logging:`n  Level: x`nConnectionStrings:`n  Db: old" | Set-Content -Path app/sub/settings.yaml -Encoding utf8NoBOM
+          '<configuration><appSettings><add key="Db" value="old"/><add key="Level" value="x"/></appSettings></configuration>' | Set-Content -Path app/sub/Web.config -Encoding utf8NoBOM
       - name: Run the checked-out action
         uses: ./
         with:
-          files: 'app/**/appsettings*json'
+          files: 'app/**/appsettings*json, app/**/*.yaml, app/**/Web*.config'
         env:
           ConnectionStrings.Db: new
+          Db: new
       - name: Assert substitution
         shell: pwsh
         run: |
           $actual = Get-Content -Raw app/sub/appsettings.json | ConvertFrom-Json
           if ($actual.ConnectionStrings.Db -cne 'new' -or $actual.Logging.Level -cne 'x') {
             throw 'Expected Db=new and unchanged Logging.Level=x'
+          }
+          $yaml = Get-Content -Raw app/sub/settings.yaml
+          if ($yaml -cnotmatch '(?m)^  Db: new\r?$' -or $yaml -cnotmatch '(?m)^  Level: x\r?$') {
+            throw "Expected Db: new and unchanged Level: x in the YAML file, got:`n$yaml"
+          }
+          $settings = ([xml](Get-Content -Raw app/sub/Web.config)).configuration.appSettings.add
+          if (($settings | Where-Object key -ceq 'Db').value -cne 'new' -or ($settings | Where-Object key -ceq 'Level').value -cne 'x') {
+            throw 'Expected Db=new and unchanged Level=x in the XML file'
           }
