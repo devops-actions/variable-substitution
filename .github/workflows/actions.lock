@@ -5,13 +5,16 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/action-download-regression.yml':
         - 'actions/checkout@v7.0.1'
+        - 'step-security/harden-runner@v2.24.1'
     '.github/workflows/actionlint.yml': []
     '.github/workflows/actions-dependencies.yml': []
     '.github/workflows/actions-example-checker.yml': []
     '.github/workflows/approve-dependabot-pr.yml': []
+    '.github/workflows/check-for-release.yml': []
     '.github/workflows/ci.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.1.0'
+        - 'step-security/harden-runner@v2.24.1'
     '.github/workflows/codeql.yml':
         - 'actions/checkout@v7.0.1'
         - 'github/codeql-action@v4.39.5'
@@ -40,5 +43,10 @@ dependencies:
     'step-security/harden-runner@v2.23.0':
         ref: 'v2.23.0'
         commit: 'sha1-aebdcf6156ab6691adf63218240e476564a1ed4c'
+        owner_id: 88700172
+        repo_id: 422287306
+    'step-security/harden-runner@v2.24.1':
+        ref: 'v2.24.1'
+        commit: 'sha1-2729a7c62761011636927c1fdd6ae297c79cf96c'
         owner_id: 88700172
         repo_id: 422287306
