@@ -2,6 +2,7 @@ import * as core from "@actions/core";
 
 import { EnvTreeUtility } from "./operations/envVariableUtility.js";
 import { JsonSubstitution } from './operations/jsonVariableSubstitutionUtility.js';
+import { describeParseError } from "./operations/parseErrorUtility.js";
 import { XmlDomUtility } from "./operations/xmlDomUtility.js";
 import { XmlSubstitution } from './operations/xmlVariableSubstitution.js';
 import { findfiles } from "./operations/utility.js";
@@ -107,7 +108,7 @@ export class VariableSubstitution {
             return true;
         }
         catch(exception) {
-            this.parseException += "JSON parse error: " + exception + "\n";
+            this.parseException += "JSON parse error: " + describeParseError(exception) + "\n";
             return false;
         }
     }
@@ -121,7 +122,7 @@ export class VariableSubstitution {
             return true;
         }
         catch(exception) {
-            this.parseException += "YAML parse error: " + exception + "\n";
+            this.parseException += "YAML parse error: " + describeParseError(exception) + "\n";
             return false;
         }
     }
@@ -135,7 +136,7 @@ export class VariableSubstitution {
             return true;
         }
         catch(exception) {
-            this.parseException += "XML parse error: " + exception;
+            this.parseException += "XML parse error: " + describeParseError(exception) + "\n";
             return false;
         }
     }

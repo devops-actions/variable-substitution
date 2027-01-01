@@ -31695,26 +31695,28 @@ class JsonSubstitution {
     constructor() {
         this.envTreeUtil = new EnvTreeUtility();
     }
-    substituteJsonVariable(jsonObject, envObject) {
+    substituteJsonVariable(jsonObject, envObject, parentPath = '') {
         let isValueChanged = false;
         for (let jsonChild in jsonObject) {
             let jsonChildArray = jsonChild.split('.');
             let resultNode = this.envTreeUtil.checkEnvTreePath(jsonChildArray, 0, jsonChildArray.length, envObject);
             if (resultNode != undefined) {
+                // Only log the name of the variable: the value can be a secret
+                let variableName = parentPath + jsonChild;
                 if (resultNode.isEnd) {
                     switch (typeof (jsonObject[jsonChild])) {
                         case 'number':
-                            console.log('SubstitutingValueonKeyWithNumber', jsonChild, resultNode.value);
+                            console.log('SubstitutingValueonKeyWithNumber', variableName);
                             jsonObject[jsonChild] = !isNaN(resultNode.value) ? Number(resultNode.value) : resultNode.value;
                             break;
                         case 'boolean':
-                            console.log('SubstitutingValueonKeyWithBoolean', jsonChild, resultNode.value);
+                            console.log('SubstitutingValueonKeyWithBoolean', variableName);
                             jsonObject[jsonChild] = (resultNode.value == 'true' ? true : (resultNode.value == 'false' ? false : resultNode.value));
                             break;
                         case 'object':
                         case null:
                             try {
-                                console.log('SubstitutingValueonKeyWithObject', jsonChild, resultNode.value);
+                                console.log('SubstitutingValueonKeyWithObject', variableName);
                                 jsonObject[jsonChild] = JSON.parse(resultNode.value);
                             }
                             catch (exception) {
@@ -31723,13 +31725,13 @@ class JsonSubstitution {
                             }
                             break;
                         case 'string':
-                            console.log('SubstitutingValueonKeyWithString', jsonChild, resultNode.value);
+                            console.log('SubstitutingValueonKeyWithString', variableName);
                             jsonObject[jsonChild] = resultNode.value;
                     }
                     isValueChanged = true;
                 }
                 else {
-                    isValueChanged = this.substituteJsonVariable(jsonObject[jsonChild], resultNode) || isValueChanged;
+                    isValueChanged = this.substituteJsonVariable(jsonObject[jsonChild], resultNode, variableName + '.') || isValueChanged;
                 }
             }
         }
@@ -31738,6 +31740,23 @@ class JsonSubstitution {
     envTreeUtil;
 }
 //# sourceMappingURL=jsonVariableSubstitutionUtility.js.map
+;// ./lib/operations/parseErrorUtility.js
+/**
+ * Describes a parse error without repeating any content of the parsed file.
+ * The messages of the JSON, XML and YAML parsers can quote the text around the error, and that
+ * text can hold a secret. So only the type of the error and its position are used.
+ */
+function describeParseError(exception) {
+    let errorName = exception?.name ?? 'Error';
+    // js-yaml: the mark holds the zero-based position
+    if (exception?.mark) {
+        return `${errorName} at line ${exception.mark.line + 1}, column ${exception.mark.column + 1}`;
+    }
+    // JSON.parse: the position is only available in the message
+    let position = /at position \d+( \(line \d+ column \d+\))?/.exec(String(exception?.message));
+    return position ? `${errorName} ${position[0]}` : errorName;
+}
+//# sourceMappingURL=parseErrorUtility.js.map
 ;// ./node_modules/ltx/src/escape.js
 const escapeXMLTable = {
   "&": "&amp;",
@@ -37012,6 +37031,7 @@ function detectFileEncoding(fileName, buffer) {
 
 
 
+
 class VariableSubstitution {
     async run() {
         let filesInput = getInput("files", { required: true });
@@ -37106,7 +37126,7 @@ class VariableSubstitution {
             return true;
         }
         catch (exception) {
-            this.parseException += "JSON parse error: " + exception + "\n";
+            this.parseException += "JSON parse error: " + describeParseError(exception) + "\n";
             return false;
         }
     }
@@ -37119,7 +37139,7 @@ class VariableSubstitution {
             return true;
         }
         catch (exception) {
-            this.parseException += "YAML parse error: " + exception + "\n";
+            this.parseException += "YAML parse error: " + describeParseError(exception) + "\n";
             return false;
         }
     }
@@ -37132,7 +37152,7 @@ class VariableSubstitution {
             return true;
         }
         catch (exception) {
-            this.parseException += "XML parse error: " + exception;
+            this.parseException += "XML parse error: " + describeParseError(exception) + "\n";
             return false;
         }
     }

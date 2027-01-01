@@ -40,6 +40,7 @@ Never commit symlinks. They break downloading the action on Linux and macOS runn
 | `src/operations/jsonVariableSubstitutionUtility.ts` | Handles both JSON and YAML; preserves original value types (number, boolean, object) |
 | `src/operations/xmlVariableSubstitution.ts` | XML substitution using token placeholders, scoped to specific config elements |
 | `src/operations/xmlDomUtility.ts` | XML parsing via `ltx` library; builds tag name lookup table |
+| `src/operations/parseErrorUtility.ts` | Describes parse errors by type and position, so no file content ends up in the log |
 | `src/operations/utility.ts` | File discovery using `minimatch` glob patterns |
 | `src/operations/fileEncodingUtility.ts` | BOM detection; supports UTF-8 (with/without BOM) and UTF-16LE |
 | `src/Tests/` | Mocha tests + fixture files in `src/Tests/Resources/` |
