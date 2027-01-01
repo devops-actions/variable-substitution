@@ -11,7 +11,7 @@ For XML, substitution is scoped to: `applicationSettings`, `appSettings`, `conne
 ## Build & test
 
 ```bash
-npm run build        # Compile TypeScript → lib/
+npm run build        # Compile TypeScript → lib/, then bundle lib/ and the dependencies → dist/
 npm test             # Build then run all tests
 npm run coverage     # Build then run tests with NYC coverage report
 ```
@@ -27,7 +27,11 @@ Note: compiled output goes to `lib/` — tests always run against `lib/`, not `s
 
 ## Architecture
 
-Source is in `src/`, compiled to `lib/` by `tsc`. `node_modules` is committed to the repo (do not add it to `.gitignore`).
+Source is in `src/`, compiled to `lib/` by `tsc`, and bundled with its dependencies into `dist/index.js` by `ncc`. `action.yml` runs `dist/index.js`. `node_modules` is not committed.
+
+Commit `lib/` and `dist/` together with every source or dependency change: CI rebuilds both and fails when the result differs. Dependabot does not rebuild them, so on its PRs for a runtime dependency (or for `typescript` or `ncc`, when their output changes) check out the branch, run `npm ci` and `npm run build`, and commit the result.
+
+Never commit symlinks. They break downloading the action on Linux and macOS runners; `scripts/action-download.test.mjs` and `ci.yml` guard against them.
 
 | File | Role |
 |------|------|

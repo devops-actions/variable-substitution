@@ -53,13 +53,6 @@ jobs:
           exit 1
         fi
 
-    - name: cleanup node_modules
-      shell: pwsh
-      run: |
-        if (Test-Path -Path node_modules) {
-          Remove-Item -Path node_modules -Recurse -Force
-        }
-
     - uses: actions/setup-node@v7.2.0
       with:
         node-version: 24
@@ -68,6 +61,18 @@ jobs:
       run: |
         npm ci
         npm run build
+
+    # The action runs the committed dist/index.js, so it has to match the source and the lockfile
+    - name: 'Check that the committed build output is up to date'
+      shell: bash
+      run: |
+        changes=$(git status --porcelain -- lib dist)
+        if [ -n "$changes" ]; then
+          echo "::error::The committed lib or dist folder does not match the source. Run 'npm ci' and 'npm run build' and commit the result:"
+          echo "$changes"
+          git diff --stat -- lib dist
+          exit 1
+        fi
 
     - name: 'Run L0 tests'
       run: |
