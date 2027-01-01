@@ -7,20 +7,22 @@ export class JsonSubstitution {
         this.envTreeUtil = new EnvTreeUtility();
     }
     
-    substituteJsonVariable(jsonObject, envObject) {
+    substituteJsonVariable(jsonObject, envObject, parentPath: string = '') {
         let isValueChanged: boolean = false;
         for(let jsonChild in jsonObject) {
             let jsonChildArray = jsonChild.split('.');
             let resultNode = this.envTreeUtil.checkEnvTreePath(jsonChildArray, 0, jsonChildArray.length, envObject);
             if(resultNode != undefined) {
+                // Only log the name of the variable: the value can be a secret
+                let variableName = parentPath + jsonChild;
                 if(resultNode.isEnd) {
                     switch(typeof(jsonObject[jsonChild])) {
                         case 'number':
-                            console.log('SubstitutingValueonKeyWithNumber', jsonChild , resultNode.value);
+                            console.log('SubstitutingValueonKeyWithNumber', variableName);
                             jsonObject[jsonChild] = !isNaN(resultNode.value) ? Number(resultNode.value): resultNode.value;
                             break;
                         case 'boolean':
-                            console.log('SubstitutingValueonKeyWithBoolean' , jsonChild , resultNode.value);
+                            console.log('SubstitutingValueonKeyWithBoolean' , variableName);
                             jsonObject[jsonChild] = (
                                 resultNode.value == 'true' ? true : (resultNode.value == 'false' ? false : resultNode.value)
                             )
@@ -28,7 +30,7 @@ export class JsonSubstitution {
                         case 'object':
                         case null:
                             try {
-                                console.log('SubstitutingValueonKeyWithObject' , jsonChild , resultNode.value);
+                                console.log('SubstitutingValueonKeyWithObject' , variableName);
                                 jsonObject[jsonChild] = JSON.parse(resultNode.value);
                             }
                             catch(exception) {
@@ -37,13 +39,13 @@ export class JsonSubstitution {
                             }
                             break;
                         case 'string':
-                            console.log('SubstitutingValueonKeyWithString' , jsonChild , resultNode.value);
+                            console.log('SubstitutingValueonKeyWithString' , variableName);
                             jsonObject[jsonChild] = resultNode.value;
                     }
                     isValueChanged = true;
                 }
                 else {
-                    isValueChanged = this.substituteJsonVariable(jsonObject[jsonChild], resultNode) || isValueChanged;
+                    isValueChanged = this.substituteJsonVariable(jsonObject[jsonChild], resultNode, variableName + '.') || isValueChanged;
                 }
             }
         }

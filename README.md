@@ -43,6 +43,17 @@ jobs:
         SECRET: ${{ secrets.SOME_SECRET }}
 
  ```
+
+## Values in the build log
+
+The action logs the names of the variables it substitutes, never their old or new values.
+Error messages for a file that can't be parsed only give the type and, when known, the
+position of the error, not the content of the file.
+
+GitHub itself prints the `env` of a step in the log before the action starts. It only masks
+values it knows are secret, so pass sensitive values from the `secrets` context, or mask them
+in an earlier step with [`::add-mask::`](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands#masking-a-value-in-a-log).
+
 # Contributing
 
 ## Building
