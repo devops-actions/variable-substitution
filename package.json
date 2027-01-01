@@ -38,13 +38,13 @@
   "devDependencies": {
     "@types/minimatch": "^6.0.0",
     "@types/mocha": "^10.0.10",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@vercel/ncc": "^0.45.1",
     "mocha": "^12.0.3",
     "c8": "^12.0.0",
     "sinon": "^22.1.0",
     "ts-node": "^10.9.2",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   },
   "overrides": {
     "diff": "8.0.3",
@@ -53,8 +53,8 @@
   },
   "dependencies": {
     "@actions/core": "^3.0.1",
-    "js-yaml": "^5.5.0",
+    "js-yaml": "^5.6.2",
     "ltx": "^3.1.2",
-    "minimatch": "^11.0.25"
+    "minimatch": "^11.0.30"
   }
 }

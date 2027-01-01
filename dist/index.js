@@ -32854,14 +32854,14 @@ const e=(e,t,n)=>{let r,i,a,o,s,c=n.indexOf(e),l=n.indexOf(t,c+1),u=c;if(c>=0&&l
 /* c8 ignore start */
 if(!a)continue;
 /* c8 ignore stop */
-let o=r.length+1,s=!1;if(!a.dollar){if(a.hasChild)s=!a.hasSeqDots&&a.hasValid;else if(a.hasSeqDots&&o<=t){let t=e.slice(a.start+1,n);s=re.test(t)||ie.test(t)}}if(s){let e=r[r.length-1];e?e.hasValid=!0:i=!0}}else if(a===46&&e.charCodeAt(n+1)===46){let t=r[r.length-1];if(t)e.charCodeAt(n+2)!==125&&!e.startsWith(o,n+2)&&(t.hasSeqDots=!0);else if(n+2<e.length&&!e.startsWith(o,n+2))return`topLevelSeq`}}return i?`nestedSeq`:`none`}function oe(e,t){let n=Math.min(e.length,t.remaining+1),r=0,i=!1;for(let a=0;a<n;a++){let n=e.charCodeAt(a);if(n===123)r++;else if(n===125){if(r>0)r--;else if(i)return t.remaining-=a+1,a}else r===0&&(n===44||n===46&&e.charCodeAt(a+1)===46&&e.charCodeAt(a+2)!==125&&!e.startsWith(o,a+2))&&(i=!0)}return t.remaining-=e.length,-1}function se(e,t){let n=[],r=``;for(;;){let i=ee(e,e,t);if(t.remaining<0)return;if(!i){let t=e.split(`,`);return t[0]=r+t[0],b(n,t),n}let{pre:a,body:o,post:s}=i,c=a.split(`,`);if(c[0]=r+c[0],c[c.length-1]+=`{`+o+`}`,!s.length)return b(n,c),n;r=c.pop(),b(n,c),e=s}}function S(e,t){return e===void 0||isNaN(e)?t:e}function C(e,o={}){var s;if(!e)return[];let c=S(o.max,1e5),l=S(o.maxLength,4e6),u=S(o.maxDepth,1e3),d=S(o.maxRewrites,1e3),f=S(o.maxSteps,2e7);e.slice(0,2)===`{}`&&(e=`\\{\\}`+e.slice(2));let v=(s=e).indexOf(`\\`)===-1?s:s.replace(p,t).replace(m,n).replace(h,r).replace(g,i).replace(_,a),b={remaining:f,rewrote:!1,escaped:v!==e},x=D(v,c,l,u,0,d,b,!0);return v===e&&!b.rewrote?x:x.map(y)}function ce(e){return`{`+e+`}`}function w(e){return/^-?0\d/.test(e)}function le(e,t){return e<=t}function T(e,t){return e>=t}function E(e,t,n,r,i,a,o,s,c=[]){let l=[],u=0,d,f=s.escaped||s.rewrote,p=x(n,s),m=[],h=[];e:for(let s=0;s<e.length;s++){let g=e[s]+n,_=f?(t[s]??e[s].length)+p:g.length,v=r,b=m;o&&!g&&(v=d||=r.filter(e=>e),b=h);for(let e=0;e<v.length;e++){if(l.length>=i)break e;let t=v[e],n=_+(f?b[e]??=y(t).length:t.length);if(u+n>a)break e;l.push(g+t),f&&c.push(n),u+=n}}return s.remaining-=l.length,l}function ue(e,t,n,r,i){let a=e.split(/\.\./),o=[];
+let o=r.length+1,s=!1;if(!a.dollar){if(a.hasChild)s=!a.hasSeqDots&&a.hasValid;else if(a.hasSeqDots&&o<=t){let t=e.slice(a.start+1,n);s=re.test(t)||ie.test(t)}}if(s){let e=r[r.length-1];e?e.hasValid=!0:i=!0}}else if(a===46&&e.charCodeAt(n+1)===46){let t=r[r.length-1];if(t)e.charCodeAt(n+2)!==125&&!e.startsWith(o,n+2)&&(t.hasSeqDots=!0);else if(n+2<e.length&&!e.startsWith(o,n+2))return`topLevelSeq`}}return i?`nestedSeq`:`none`}function oe(e,t){let n=Math.min(e.length,t.remaining+1),r=0,i=!1;for(let a=0;a<n;a++){let n=e.charCodeAt(a);if(n===123)r++;else if(n===125){if(r>0)r--;else if(i)return t.remaining-=a+1,a}else r===0&&(n===44||n===46&&e.charCodeAt(a+1)===46&&e.charCodeAt(a+2)!==125&&!e.startsWith(o,a+2))&&(i=!0)}return t.remaining-=e.length,-1}function se(e,t){let n=[],r=``;for(;;){let i=ee(e,e,t);if(t.remaining<0)return;if(!i){let t=e.split(`,`);return t[0]=r+t[0],b(n,t),n}let{pre:a,body:o,post:s}=i,c=a.split(`,`);if(c[0]=r+c[0],c[c.length-1]+=`{`+o+`}`,!s.length)return b(n,c),n;r=c.pop(),b(n,c),e=s}}function S(e,t){return e===void 0||isNaN(e)?t:e}function ce(e,o={}){var s;if(!e)return[];let c=S(o.max,1e5),l=S(o.maxLength,4e6),u=S(o.maxDepth,1e3),d=S(o.maxRewrites,1e3),f=S(o.maxSteps,2e7);e.slice(0,2)===`{}`&&(e=`\\{\\}`+e.slice(2));let v=(s=e).indexOf(`\\`)===-1?s:s.replace(p,t).replace(m,n).replace(h,r).replace(g,i).replace(_,a),b={remaining:f,rewrote:!1,escaped:v!==e},x=E(v,c,l,u,0,d,b,!0);return v===e&&!b.rewrote?x:x.map(y)}function le(e){return`{`+e+`}`}function C(e){return/^-?0\d/.test(e)}function ue(e,t){return e<=t}function w(e,t){return e>=t}function T(e,t,n,r,i,a,o,s,c=[]){let l=[],u=0,d,f=s.escaped||s.rewrote,p=x(n,s),m=[],h=[];e:for(let s=0;s<e.length;s++){let g=e[s]+n,_=f?(t[s]??e[s].length)+p:g.length,v=r,b=m;o&&!g&&(v=d||=r.filter(e=>e),b=h);for(let e=0;e<v.length;e++){if(l.length>=i)break e;let t=v[e],n=_+(f?b[e]??=y(t).length:t.length);if(u+n>a)break e;l.push(g+t),f&&c.push(n),u+=n}}return s.remaining-=l.length,l}function de(e,t,n,r,i){let a=e.split(/\.\./),o=[];
 /* c8 ignore start */
 if(a[0]===void 0||a[1]===void 0)return o;
 /* c8 ignore stop */
-let s=v(a[0]),c=v(a[1]),l=Math.max(a[0].length,a[1].length),u=a.length===3&&a[2]!==void 0?Math.max(Math.abs(v(a[2])),1):1,d=le;c<s&&(u*=-1,d=T);let f=w(a[0])||w(a[1]),p=f?l:1,m=0;for(let e=s;d(e,c)&&o.length<n;e+=u){if(i.remaining-=p,i.remaining<0)return;let n;if(t)(n=String.fromCharCode(e))===`\\`&&(n=``);else if(n=String(e),f){let t=l-n.length;if(t>0){let r=Array(t+1).join(`0`);n=e<0?`-`+r+n.slice(1):r+n}}if(m+n.length>r)break;o.push(n),m+=n.length}return o}function D(e,t,n,r,i,a,s,c){if(s.remaining-=16,i>r)return[e];let l=[``],u=[],d=0,f=!1,p=!0,m=e,h=!1,g=!1,_=``;for(;;){let v=ee(e,m,s);if(!v){let r=_+e;return E(l,u,r,[``],t,n,f,s)}v.unmatched&&(m=te(m,s));let y=_+v.pre,b=()=>E(l,u,y+`{`+v.body+`}`+v.post,[``],t,n,f,s);if(/\$$/.test(v.pre)){_=``;let r=[];if(l=E(l,u,y+`{`+v.body+`}`,[``],t,n,f&&!v.post.length,s,r),u=r,p=!1,!v.post.length)break;e=v.post,m=m.slice(v.end+1);continue}let S=re.test(v.body),C=ie.test(v.body),w=S||C,le=v.body.indexOf(`,`)>=0,T;if(!w&&!le){let x=ae(v.body,r-i,s);if(s.remaining<0)return b();if(v.post.length&&x!==`topLevelSeq`){if(!h&&d<a){if(ne(v.post,s)){d++,s.rewrote=!0,e=v.pre+`{`+v.body+o+v.post,m=m.slice(0,v.end)+o+m.slice(v.end+1),c=!0;continue}if(s.remaining<0)return b();h=!0}if(!g){let t=oe(v.post,s);if(s.remaining<0)return b();if(t>=0){p=!1,_=y+`{`+v.body+`}`+v.post.slice(0,t+1),e=v.post.slice(t+1),m=m.slice(v.end+1+t+1);continue}g=!0}}if(x===`nestedSeq`){let o=D(v.body,t,n,r,i+1,a,s,!1);if(s.remaining<0)return b();_=``,p=!1;let c=[],d=E(l,u,y,o.map(ce),t,n,f&&!v.post.length,s,c);if(s.remaining<0)return b();if(l=d,u=c,!v.post.length)break;e=v.post,m=m.slice(v.end+1);continue}p=!1,_=y+`{`+v.body+`}`,e=v.post,m=m.slice(v.end+1);continue}if(_=``,p&&=(f=c&&!w,!1),w){if(!(T=ue(v.body,C,t,n,s)))return b()}else{let o=se(v.body,s);if(!o)return b();if(o.length===1&&o[0]!==void 0){if(o=D(o[0],t,n,r,i+1,a,s,!1).map(ce),s.remaining<0)return b();
+let s=v(a[0]),c=v(a[1]),l=Math.max(a[0].length,a[1].length),u=a.length===3&&a[2]!==void 0?Math.max(Math.abs(v(a[2])),1):1,d=ue;c<s&&(u*=-1,d=w);let f=C(a[0])||C(a[1]),p=f?l:1,m=0;for(let e=s;d(e,c)&&o.length<n;e+=u){if(i.remaining-=p,i.remaining<0)return;let n;if(t)(n=String.fromCharCode(e))===`\\`&&(n=``);else if(n=String(e),f){let t=l-n.length;if(t>0){let r=Array(t+1).join(`0`);n=e<0?`-`+r+n.slice(1):r+n}}if(m+n.length>r)break;o.push(n),m+=n.length}return o}function E(e,t,n,r,i,a,s,c){if(s.remaining-=16,i>r)return[e];let l=[``],u=[],d=0,f=!1,p=!0,m=e,h=!1,g=!1,_=``;for(;;){let v=ee(e,m,s);if(!v){let r=_+e;return T(l,u,r,[``],t,n,f,s)}v.unmatched&&(m=te(m,s));let y=_+v.pre,b=()=>T(l,u,y+`{`+v.body+`}`+v.post,[``],t,n,f,s);if(/\$$/.test(v.pre)){_=``;let r=[];if(l=T(l,u,y+`{`+v.body+`}`,[``],t,n,f&&!v.post.length,s,r),u=r,p=!1,!v.post.length)break;e=v.post,m=m.slice(v.end+1);continue}let S=re.test(v.body),ce=ie.test(v.body),C=S||ce,ue=v.body.indexOf(`,`)>=0,w;if(!C&&!ue){let x=ae(v.body,r-i,s);if(s.remaining<0)return b();if(v.post.length&&x!==`topLevelSeq`){if(!h&&d<a){if(ne(v.post,s)){d++,s.rewrote=!0,e=v.pre+`{`+v.body+o+v.post,m=m.slice(0,v.end)+o+m.slice(v.end+1),c=!0;continue}if(s.remaining<0)return b();h=!0}if(!g){let t=oe(v.post,s);if(s.remaining<0)return b();if(t>=0){p=!1,_=y+`{`+v.body+`}`+v.post.slice(0,t+1),e=v.post.slice(t+1),m=m.slice(v.end+1+t+1);continue}g=!0}}if(x===`nestedSeq`){let o=E(v.body,t,n,r,i+1,a,s,!1);if(s.remaining<0)return b();_=``,p=!1;let c=[],d=T(l,u,y,o.map(le),t,n,f&&!v.post.length,s,c);if(s.remaining<0)return b();if(l=d,u=c,!v.post.length)break;e=v.post,m=m.slice(v.end+1);continue}p=!1,_=y+`{`+v.body+`}`,e=v.post,m=m.slice(v.end+1);continue}if(_=``,p&&=(f=c&&!C,!1),C){if(!(w=de(v.body,ce,t,n,s)))return b()}else{let o=se(v.body,s);if(!o)return b();if(o.length===1&&o[0]!==void 0){if(o=E(o[0],t,n,r,i+1,a,s,!1).map(le),s.remaining<0)return b();
 /* c8 ignore start */
-if(o.length===1){let r=[],i=E(l,u,y+o[0],[``],t,n,f&&!v.post.length,s,r);if(s.remaining<0)return b();if(l=i,u=r,!v.post.length)break;e=v.post,m=m.slice(v.end+1);continue}}let c=f&&!v.post.length&&!y;for(let e=0;c&&e<l.length;e++)l[e]&&(c=!1);T=[];let d=0;e:for(let e=0;e<o.length;e++){let l=D(o[e],t,n,r,i+1,a,s,!1);if(s.remaining<0)return b();for(let e=0;e<l.length;e++){let r=l[e];if(c&&!r)continue;let i=x(r,s);if(T.length>=t||d+i>n)break e;T.push(r),d+=i}}}let O=[],de=E(l,u,y,T,t,n,f&&!v.post.length,s,O);if(s.remaining<0)return b();if(l=de,u=O,!v.post.length)break;e=v.post,m=m.slice(v.end+1)}return l}const O=(e,t)=>e===t?{t:`lit`,ch:String(e)}:{t:`class`,re:RegExp(`^[${e}-${t}]$`)},de=(e,t)=>t.map(t=>[O(e,e),...t]),k=(e,t)=>{let n=0;for(;n<e.length&&e[n]===t[n];)n++;if(n){let r=Array.from(e.slice(0,n),e=>O(+e,+e));return k(e.slice(n),t.slice(n)).map(e=>[...r,...e])}if(!e)return[[]];let r=+e[0],i=+t[0],a=e.slice(1),o=t.slice(1),s=`0`.repeat(a.length),c=`9`.repeat(a.length),l=[];a!==s&&l.push(...de(r++,k(a,c)));let u=o===c?[]:de(i--,k(s,o));return r<=i&&l.push([O(r,i),...Array.from(a,()=>O(0,9))]),l.push(...u),l},et=(e,t,n)=>{if(n)return k(String(e).padStart(n,`0`),String(t).padStart(n,`0`));let r=[];for(let n=String(e).length;n<=String(t).length;n++){let i=Math.max(e,n===1?0:10**(n-1)),a=Math.min(t,10**n-1);r.push(...k(String(i),String(a)))}return r},tt=(e,t)=>{let n=Number(e),r=Number(t);if(!Number.isSafeInteger(n)||!Number.isSafeInteger(r))return;n>r&&([n,r]=[r,n]);let i=/^-?0\d/.test(e)||/^-?0\d/.test(t)?Math.max(e.length,t.length):0,a=[];if(n<0){let e=et(Math.max(-r,1),-n,i&&i-1);a.push(...e.map(e=>[{t:`lit`,ch:`-`},...e]))}return r>=0&&a.push(...et(Math.max(n,0),r,i)),a},nt={"[:alnum:]":[`\\p{L}\\p{Nl}\\p{Nd}`],"[:alpha:]":[`\\p{L}\\p{Nl}`],"[:ascii:]":[`\\x00-\\x7f`],"[:blank:]":[`\\p{Zs}\\t`],"[:cntrl:]":[`\\p{Cc}`],"[:digit:]":[`\\p{Nd}`],"[:graph:]":[`\\p{Z}\\p{C}`,!0],"[:lower:]":[`\\p{Ll}`],"[:print:]":[`\\p{C}`,!0],"[:punct:]":[`\\p{P}\\p{S}`],"[:space:]":[`\\p{Z}\\t\\r\\n\\v\\f`],"[:upper:]":[`\\p{Lu}`],"[:word:]":[`\\p{L}\\p{Nl}\\p{Nd}\\p{Pc}`],"[:xdigit:]":[`A-Fa-f0-9`]},A=e=>e.replace(/[[\]\\^-]/g,`\\$&`),j=/$./,rt=(e,t,n=!1,r)=>{let i=e=>{let t=r?e.normalize(r):e;return[...t].length===1?t:e},a=t;if(e.charAt(a)!==`[`)throw Error(`not in a brace expression`);let o=[],s=[],c=a+1,l=!1,u=!1,d=!1,f=a,p=``;e:for(;c<e.length;){let t=String.fromCodePoint(e.codePointAt(c));if((t===`!`||t===`^`)&&c===a+1){d=!0,c++;continue}if(t===`]`&&l&&!u){f=c+1;break}if(l=!0,t===`\\`&&!u){u=!0,c++;continue}if(t===`[`&&!u){for(let[t,[n,r]]of Object.entries(nt))if(e.startsWith(t,c)){if(p)return[j,e.length-a];c+=t.length,r?s.push(n):o.push(n);continue e}}u=!1;let n=i(t);p?(n.codePointAt(0)>p.codePointAt(0)?o.push(A(p)+`-`+A(n)):n===p&&o.push(A(n)),p=``,c+=t.length):e.startsWith(`-]`,c+t.length)?(o.push(A(n+`-`)),c+=t.length+1):e.startsWith(`-`,c+t.length)?(p=n,c+=t.length+1):(o.push(A(n)),c+=t.length)}if(f<c)return[j,0];if(!o.length&&!s.length)return[j,e.length-a];let m=`[`+(d?`^`:``)+o.join(``)+`]`,h=`[`+(d?``:`^`)+s.join(``)+`]`,g=`^`+(o.length&&s.length?`(`+m+`|`+h+`)`:o.length?m:h);return[new RegExp(g,n?`iu`:`u`),f-a]},it={t:`match`,id:0},M=e=>({t:`lit`,ch:e}),at=e=>e.replace(/[\\^$.*+?()[\]{}|/]/g,`\\$&`),ot=e=>RegExp(`^${at(e)}$`,`iu`),N=/* @__PURE__ */ new Map,st=e=>{let t=N.get(e);return t||(t=ot(e),N.size>=1e3&&N.clear(),N.set(e,t)),t},ct=(e,t)=>{if(t===e.ch)return!0;if(!e.re)return!1;let n=t.charCodeAt(0);if(n>=128)return e.re.test(t);let r=e.ascii??=/* @__PURE__ */ new Uint8Array(128);return r[n]||=e.re.test(t)?1:2,r[n]===1},lt=(e,t,n,r,i)=>{let a=[];for(let o=0;o<e.length;){let s=String.fromCodePoint(e.codePointAt(o));if(i){let t=s===`\\`&&e.startsWith(i,o+1)?1:0;if(t||s===i){let n=o+t+i.length,r=e.indexOf(i,n),s=/^(-?\d+)\.\.(-?\d+)$/.exec(e.slice(n,r)),c=r!==-1&&s&&tt(s[1],s[2]);if(c){a.push({t:`ext`,type:`@`,alts:c}),o=r+i.length;continue}}}if(s===`\\`){let t=e.codePointAt(o+1),n=t===void 0?s:String.fromCodePoint(t);a.push(M(n)),o+=1+n.length}else{if(s===`[`){let[n,i]=rt(e,o,t,r);if(i){a.push({t:`class`,re:n}),o+=i;continue}}!n&&`!?+*@`.includes(s)&&e[o+1]===`(`?(a.push({t:`open`,type:s}),o+=2):(a.push(!n&&s===`|`?{t:`bar`}:!n&&s===`)`?{t:`close`}:s===`*`?{t:`star`}:s===`?`?{t:`any`}:M(s)),o+=s.length)}}return a},ut=e=>{let t=/* @__PURE__ */ new Map,n=[];return e.forEach((e,r)=>{e.t===`open`?n.push(r):e.t===`close`&&n.length&&t.set(n.pop(),r)}),t},dt=(e,t,n,r,i)=>{let a=[],o=[a];for(let s=n;s<r;s++){let n=e[s],r=t.get(s);if(n.t===`open`&&r!==void 0){let i=dt(e,t,s+1,r,!1);a.push({t:`ext`,type:n.type,alts:i}),s=r}else n.t===`bar`&&!i?o.push(a=[]):n.t===`open`?a.push(M(n.type),M(`(`)):n.t===`bar`?a.push(M(`|`)):n.t===`close`?a.push(M(`)`)):a.push(n)}return o},en=(e,t)=>{let n=[],r=``,i=()=>{for(let e of r.normalize(t))n.push(M(e));r=``};for(let a of e)a.t===`lit`?r+=a.ch:(i(),n.push(a.t===`ext`?{...a,alts:a.alts.map(e=>en(e,t))}:a));return i(),n},tn=(e,t)=>{let n=1,r=e=>({t:`split`,id:n++,out:e}),i=(e,t)=>e.reduceRight((e,t)=>a(t,e),t),a=(e,a)=>{switch(e.t){case`lit`:let r=t?st(e.ch):void 0;return{t:`lit`,id:n++,ch:e.ch,re:r,next:a};case`any`:case`star`:return{t:e.t,id:n++,next:a};case`class`:return{t:`class`,id:n++,re:e.re,next:a}}let o=t=>e.alts.map(e=>i(e,t));switch(e.type){case`@`:return r(o(a));case`?`:return r([a,...o(a)]);case`!`:return{t:`neg`,id:n++,sub:r(o(it)),next:a}}let s=r([]),c=r(o(s));return s.out.push(a,c),e.type===`*`?s:c};return[i(e,it),n]},nn=e=>{let t=[],n=/* @__PURE__ */ new Set,r=e=>e.t===`match`?`match`:String(e.id),i=(e,a)=>{if(e.t===`match`||n.has(e))return;n.add(e);let o=n=>t.push(`${a}${e.id}: ${n}`);switch(e.t){case`split`:o(`split -> ${e.out.map(r).join(`, `)}`);for(let t of e.out)i(t,a);return;case`neg`:return o(`!(${r(e.sub)}) -> ${r(e.next)}`),i(e.sub,a+`  `),i(e.next,a);case`lit`:o(`${JSON.stringify(e.ch)} -> ${r(e.next)}`);break;case`class`:o(`${e.re} -> ${r(e.next)}`);break;default:o(`${e.t===`any`?`?`:`*`} -> ${r(e.next)}`)}i(e.next,a)};return i(e,``),[`start -> ${r(e)}`,...t].join(`
-`)};var rn=class{gen;threads=[];match=!1;runs=[];byNeg=/* @__PURE__ */ new Map;ids=[];constructor(e){this.gen=e}get dead(){return!this.threads.length&&!this.match&&!this.runs.length}};let an=0,on=0;const P=(e=1)=>{if((an+=e)>on)throw RangeError(`pattern is too complex to match`)},sn=(e,t)=>{if(P(),e.ids.length!==t.ids.length||e.runs.length!==t.runs.length)return!1;for(let n=0;n<e.ids.length;n++)if(P(),e.ids[n]!==t.ids[n])return!1;return e.runs.every(e=>t.byNeg.get(e.neg)?.some(t=>sn(t.state,e.state)))},cn=e=>({has:new Float64Array(e),seen:new Float64Array(e),gen:0});var ln=class{dots;dotStart;#e;constructor(e,t,n){this.dots=e,this.dotStart=t,this.#e=n}state(){return new rn(++this.#e.gen)}done(e){return P(e.threads.length+1),e.ids=e.threads.map(e=>e.id).sort((e,t)=>e-t),e.match&&e.ids.unshift(it.id),e}#t(e,t){let{seen:n}=this.#e;return n[t.id]!==e.gen&&(n[t.id]=e.gen,!0)}#n(e,t){let{has:n}=this.#e;return n[t.id]!==e.gen&&(n[t.id]=e.gen,e.threads.push(t),!0)}restricted(e,t){return t&&(this.dots||this.dotStart&&e===0)}add(e,t,n,r){switch(P(),t.t){case`split`:if(!this.#t(e,t))return;for(let i of t.out)this.add(e,i,n,r);return;case`neg`:if(!this.#t(e,t))return;let i=this.state();return this.add(i,t.sub,n,!1),this.done(i),this.addRun(e,{t:`run`,neg:t,state:i},n,r);case`star`:if(this.restricted(n,r))return;this.#n(e,t)&&this.add(e,t.next,n,r);return;case`match`:e.match=!0;return;default:this.#n(e,t)}}addRun(e,t,n,r){let i=e.byNeg.get(t.neg);if(!i)e.byNeg.set(t.neg,[t]);else{for(let e of i)if(sn(e.state,t.state))return;i.push(t)}e.runs.push(t),t.state.match||this.add(e,t.neg.next,n,r)}step(e,t,n,r){let i=this.state();for(let a of e.threads)switch(a.t){case`lit`:ct(a,t)&&this.add(i,a.next,n+1,r);break;case`any`:this.restricted(n,r)||this.add(i,a.next,n+1,r);break;case`class`:!this.restricted(n,r)&&a.re.test(t)&&this.add(i,a.next,n+1,r);break;case`star`:this.restricted(n,r)||this.add(i,a,n+1,r)}if(!this.restricted(n,r))for(let a of e.runs){if(a.state.dead){this.addRun(i,a,n+1,r);continue}let e=this.step(a.state,t,n,!1);this.addRun(i,{t:`run`,neg:a.neg,state:e},n+1,r)}return this.done(i)}};const un=e=>{P(e.ids.length+1);let t=e.ids.join();return e.runs.length?`${t}|${e.runs.map(e=>`${e.neg.id}(${un(e.state)})`).sort().join(`|`)}`:t};var dn=class{#e;#t=/* @__PURE__ */ new Map;#n=0;#r;#i;#a;#o;constructor(e,t){this.#e=e,this.#a=new ln(!1,!1,t),this.#o=new ln(!1,!0,t)}#s(e){return{state:e,match:e.match,dead:e.dead,next:/* @__PURE__ */ new Map}}#c(e){this.#n>262144&&this.#l();let t=un(e),n=this.#t.get(t);if(n)return n;let r=this.#s(e);return this.#t.set(t,r),this.#n+=t.length+1,r}#l(){this.#t.clear(),this.#n=0,this.#r=void 0,this.#i=void 0}start(e){if(e){if(this.#i)return this.#i;let e=this.#o.state();return this.#o.add(e,this.#e,0,!0),this.#i=this.#s(this.#o.done(e))}if(this.#r)return this.#r;let t=this.#a.state();return this.#a.add(t,this.#e,0,!0),this.#r=this.#c(this.#a.done(t))}next(e,t){let n=t.charCodeAt(0),r=n<128?void 0:e.next.get(t);if(r)return r;let i=e===this.#i?this.#c(this.#o.step(e.state,t,0,!0)):this.#c(this.#a.step(e.state,t,1,!0));return n<128?(e.ascii||(e.ascii=Array(128),this.#n+=128),e.ascii[n]=i):e.next.set(t,i),this.#n++,i}};const er=e=>{let t=[];for(let n=e;n.t!==`match`;n=n.next){if(n.t===`split`||n.t===`neg`)return;t.push(n)}return t},index_min_tr=(e,t,n,r)=>{let i=e.length-1;for(;i>=0&&e[i].t!==`star`;)i--;let a=0,o=n,s=-1,c=0;for(;o<r;){let n=e[a];if(n?.t===`star`){if(a===i){let t=r-(e.length-++a);if(t<o)return!1;o=t,s=-1;continue}s=a++,c=o;continue}let l=t[o];if(n&&(n.t===`any`||n.t===`lit`&&ct(n,l)||n.t===`class`&&n.re.test(l)))a++,o++;else{if(s===-1)return!1;a=s+1,o=++c}}for(;e[a]?.t===`star`;)a++;return a===e.length},nr=e=>{let t=0,n=0;for(let r of e){let[e,i]=rr(r);t+=e,n+=i}return[t,n]},rr=e=>{if(e.t===`star`)return[0,1/0];if(e.t!==`ext`)return[1,1];if(e.type===`!`)return[0,1/0];let t=e.alts.map(nr),n=Math.min(...t.map(e=>e[0])),r=Math.max(...t.map(e=>e[1])),i=r===0?0:1/0;return e.type===`@`?[n,r]:e.type===`?`?[0,r]:e.type===`*`?[0,i]:[n,i]},ir=(e,t,n)=>{for(let r=0;r<e.length;r++)if(!ct(e[r],t[n+r]))return!1;return!0},ar=/[/\ud800-\udfff]/,or=/[\ud800-\udfff]/,F=e=>or.test(e)?[...e]:e,sr=e=>{if(e.includes(`/`))throw Error(`can only match a single path portion, got: `+e)};var cr=class{pattern;options;#e;#t;#n;#r;#i;#a=!1;#o;#s;#c=!1;#l=0;#u=1/0;#d=[];#f=[];#p;#m;#h=!1;#g;#_;constructor(e,t={}){if(e.includes(`/`))throw Error(`can only match a single path portion, got pattern: `+e);this.pattern=e,this.options=t;let{nocase:n=!1,noext:r=!1,normalize:i}=t;this.#_=i===!0?`NFC`:i||void 0;let a=/^[?*+@]\(\)$/.test(e),o=lt(e,n,r||a,this.#_,t.rangeMark),[s]=dt(o,ut(o),0,o.length,!0);this.#_&&(s=en(s,this.#_));let[c,l]=tn(s,n);if(this.#e=c,this.#t=l,s.every(e=>e.t===`lit`))this.#i=s.map(e=>e.ch).join(``),this.#a=n;else{let e=e=>e.t===`lit`?n?{ch:e.ch,re:st(e.ch)}:{ch:e.ch}:void 0;for(let t of s){let n=e(t);if(!n)break;this.#d.push(n)}for(let t=s.length-1;t>=0;t--){let n=e(s[t]);if(!n)break;this.#f.unshift(n)}this.#h=!!(this.#d.length||this.#f.length),n||(this.#p=this.#d.map(e=>e.ch).join(``),this.#m=this.#f.map(e=>e.ch).join(``)),this.#s=er(this.#e)?.slice(this.#d.length,-this.#f.length||void 0),this.#c=!!this.#s?.every(e=>e.t===`star`||e.t===`any`);let[t,r]=nr(s);this.#l=t,this.#u=r}}test(e){return this.#_?(sr(e),this.#v(e.normalize(this.#_))):ar.test(e)?(sr(e),this.#v(e,[...e])):this.#v(e,e)}testUnchecked(e){return this.#v(this.#_?e.normalize(this.#_):e)}#v(e,t){if(this.#i!==void 0)return this.#a?(this.#o??=ot(this.#i)).test(e):e===this.#i;let n=this.#l,r=this.#u;if(t===void 0){let i=e.length,a=i+1>>1;if(i<n||a>r)return!1;(a<n||i>r)&&(t=F(e))}if(t!==void 0&&(t.length<n||t.length>r))return!1;let i=this.#d.length;if(this.#h){if(this.#p!==void 0&&this.#m!==void 0){if(!e.startsWith(this.#p)||!e.endsWith(this.#m))return!1}else{t??=F(e);let n=t.length-this.#f.length;if(!ir(this.#d,t,0)||!ir(this.#f,t,n))return!1}}let a=!this.options.dot&&e.startsWith(`.`);if(this.#s){if(e===`.`||e===`..`||a&&!i)return!1;if(this.#c)return!0;t??=F(e);let n=t.length-this.#f.length;return index_min_tr(this.#s,t,i,n)}if(t??=F(e),an=0,on=Math.min(16*(t.length+1)*this.#t,4194304),e===`.`||e===`..`){this.#n??=cn(this.#t);let e=this.#r??=new ln(!0,!1,this.#n),n=e.state();e.add(n,this.#e,0,!0);let r=e.done(n);for(let n=0;n<t.length;n++)r=e.step(r,t[n],n,!0);return r.match}this.#n??=cn(this.#t);let o=this.#g??=new dn(this.#e,this.#n),s=o.start(a),c=t===e;for(let n=0;n<t.length;n++){if(s.dead)return!1;let r=c?e.charCodeAt(n):t[n].charCodeAt(0);s=s.ascii?.[r]??o.next(s,t[n])}return s.match}toString(){return nn(this.#e)}};const I=e=>{if(typeof e!=`string`)throw TypeError(`invalid pattern`);if(e.length>65536)throw TypeError(`pattern is too long`)},lr=(e,{windowsPathsNoEscape:t=!1,allowWindowsEscape:n,magicalBraces:r=!1}={})=>{let i=t||n===!1,a=r?i?e.replace(/[?*()[\]{}]/g,`[$&]`):e.replace(/[?*()[\]\\{}]/g,`\\$&`):i?e.replace(/[?*()[\]]/g,`[$&]`):e.replace(/[?*()[\]\\]/g,`\\$&`),o=a.charAt(0);return o===`#`?(i?`[#]`:`\\#`)+a.slice(1):o===`!`?(i?`@(!)`:`\\!`)+a.slice(1):a},L=(e,{windowsPathsNoEscape:t=!1,allowWindowsEscape:n,magicalBraces:r=!0}={})=>{let i=t||n===!1;return i&&e.startsWith(`@(!)`)?`!`+L(e.slice(4),{windowsPathsNoEscape:i,magicalBraces:r}):r?i?e.replace(/\[([^/\\])\]/gu,`$1`):e.replace(/\\.|\[([^/\\])\]/gu,(e,t)=>t??e).replace(/\\([^/])/g,`$1`):i?e.replace(/\[([^/\\{}])\]/gu,`$1`):e.replace(/\\.|\[([^/\\{}])\]/gu,(e,t)=>t??e).replace(/\\([^/{}])/g,`$1`)},R=1e5,z=e=>Number.isFinite(e)?e:void 0,ur=`allowWindowsEscape`,B=(e,t,n)=>(I(t),!n?.nocomment&&t.charAt(0)===`#`?!1:li(t,n).match(e));let V=/* @__PURE__ */ new Map,dr=/* @__PURE__ */ new Map,ei=0,ti=0;const ni=4096,ri=(e,t)=>{let n=0;for(let t of e.globSet)if((n+=t.length+1)>ni)return n;let r=0;for(let t of e.globParts){for(let e of t)r+=e.length+1;if(r>ni)return r}return t.length+Math.max(n,r)},ii=e=>e===void 0?0:e?2:1,ai=new Map(Object.keys({nobrace:0,nocomment:0,nonegate:0,noglobstar:0,noext:0,nonull:0,partial:0,dot:0,nocase:0,nocaseMagicOnly:0,magicalBraces:0,matchBase:0,flipNegate:0,preserveMultipleSlashes:0,windowsNoMagicRoot:0}).map((e,t)=>[e,24*3**t])),H=e=>JSON.stringify(si(e),(e,t)=>typeof t==`string`?`s`+t:typeof t==`number`&&!Number.isFinite(t)?`n`+t:t),oi=e=>{let t=0,n=!1;for(let r in e){let i=e[r];switch(r){case`windowsPathsNoEscape`:i&&(n=!0);break;case ur:i===!1&&(n=!0);break;case`platform`:{let n=i||U;if(n===U)break;if(n===`darwin`)t+=3;else if(n===`win32`)t+=6;else if(n===`linux`)t+=9;else return H(e);break}case`optimizationLevel`:if(i===void 0)break;t+=i>=2?1:i>=1?0:2;break;case`braceExpandMax`:if((z(i)??R)!==R)return H(e);break;case`maxGlobstarRecursion`:if((z(i)??200)!==200)return H(e);break;case`normalize`:if(i!==void 0)return H(e);break;default:t+=(ai.get(r)??0)*ii(i)}}return n?t+12:t},si=e=>{let t=Object.create(null);for(let n in e)t[n]=e[n];return t},ci={},li=(e,t)=>{t||=ci;let n=oi(t),r=V.get(n)?.get(e);if(r)return r;r=dr.get(n)?.get(e)??new $(e,si(t));let i=ri(r,e);if(i>ni)return r;(ei>=256||ti+i>32768)&&(dr=V,V=/* @__PURE__ */ new Map,ei=0,ti=0);let a=V.get(n);return a||V.set(n,a=/* @__PURE__ */ new Map),a.set(e,r),ei++,ti+=i,r},U=typeof process==`object`&&process?process.env?.__MINIMATCH_TESTING_PLATFORM__||process.platform:`posix`,ui={win32:{sep:`\\`},posix:{sep:`/`}},di=U===`win32`?ui.win32.sep:ui.posix.sep;B.sep=di;const W=Symbol(`globstar **`);B.GLOBSTAR=W;const ea=(e,t)=>{let n;return r=>(n??=li(e,t)).match(r)};B.filter=ea;const G=(e,t={})=>{let n={};for(let r of[e,t])for(let e in r){let t=r[e];e===`__proto__`?Object.assign(n,{[e]:t}):n[e]=t}return n},ta=e=>{let t=!0;if(e&&typeof e==`object`)for(let n in e){t=!1;break}if(t)return B;let n=B;return Object.assign((t,r,i={})=>n(t,r,G(e,i)),{Minimatch:class extends n.Minimatch{constructor(t,n={}){super(t,G(e,n))}static defaults(t){return n.defaults(G(e,t)).Minimatch}},unescape:(t,r={})=>n.unescape(t,G(e,r)),escape:(t,r={})=>n.escape(t,G(e,r)),filter:(t,r={})=>n.filter(t,G(e,r)),defaults:t=>n.defaults(G(e,t)),braceExpand:(t,r={})=>n.braceExpand(t,G(e,r)),match:(t,r,i={})=>n.match(t,r,G(e,i)),sep:n.sep,GLOBSTAR:W})};B.defaults=ta;const K=(e,t={})=>{if(I(e),t.nobrace||!/\{(?:(?!\{).)*\}/.test(e))return[e];let n=e.replace(/\\\\/g,`\\\\\\\\`);return(t.windowsPathsNoEscape||t[ur]===!1)&&(n=n.replace(/\[([{}])\]/g,`[\\$1]`)),C(n,{max:z(t.braceExpandMax)})};B.braceExpand=K;const na=/(?<![\\$])\{(-?\d+)\.\.(-?\d+)\}/g,ra=(e,t)=>{let n=[];for(let r=0;r<e.length;r++){let i=e.charAt(r);if(i===`\\`)r++;else if(i===t){if(n.some(e=>e!==`@`&&e!==`?`))return!0}else e.charAt(r+1)===`(`&&`!?+*@`.includes(i)?(n.push(i),r++):i===`)`&&n.pop()}return!1},ia=(e,t,n={})=>{let r=new $(t,n);return e=e.filter(e=>r.match(e)),r.options.nonull&&!e.length&&e.push(t),e};B.match=ia;const aa=/[?*]|[+@!]\(.*?\)|\[|\]/,oa=(e,t)=>{let n=t+1;(e.charAt(n)===`!`||e.charAt(n)===`^`)&&n++;let r=!1;for(;n<e.length;n++){let t=e.charAt(n);if(t===`]`&&r)return n;r=!0,t===`\\`&&n++}return-1},sa=(e,t)=>{if(!t&&/^[?*+@]\(\)$/.test(e))return e;let n=``;for(let r=0;r<e.length;r++){let i=e.charAt(r);if(i===`\\`)n+=e.charAt(++r)||i;else if(i===`*`||i===`?`)return;else if(i===`[`){let t=oa(e,r);if(t===-1){n+=i;continue}let a=e.slice(r+1,t);if(a.startsWith(`\\`)&&(a=a.slice(1)),[...a].length!==1||`!^`.includes(e.charAt(r+1)))return;n+=a,r=t}else if(!t&&`+@!`.includes(i)&&e.charAt(r+1)===`(`&&e.includes(`)`,r+2))return;else n+=i}return n},ca=e=>{let t=0;for(let n=0;n<e.length-1;n++){let r=e.charAt(n);r===`\\`?n++:`+@!?*`.includes(r)&&e.charAt(n+1)===`(`&&(t++,n++)}return t},la=e=>{if(ca(e)>256)throw TypeError(`pattern has too many extglobs`)},ua=e=>{if(/^[?*+@]\(\)$/.test(e)||e.includes(`[:`))return!1;let t=0;for(let n=0;n<e.length;n++){let r=e.charAt(n);if(r===`\\`){if(++n===e.length)return!1}else if(r===`[`){let t=oa(e,n);if(t===-1)return!1;n=t}else if(`+@!?*`.includes(r)&&e.charAt(n+1)===`(`)t++,n++;else if(r===`)`){if(!t--)return!1}else if(r===`|`&&!t)return!1}return!t};let da,eo;const q=(e,t)=>typeof e==`string`?t===e:t!==``&&e.testUnchecked(t),to=(e,t,n,r,i)=>q(e,t)?n:r!==void 0&&q(e,r)?i:-1,no=e=>e===`.`||e===`..`,J=e=>typeof e==`string`&&/^[a-z]:$/i.test(e),Y=e=>typeof e==`string`&&/^unc$/i.test(e),ro=e=>{if(e[0]!==``||e[1]!==``)return-1;let t=e[2]===`?`?Y(e[3])?4:-1:2,n=e[t],r=e[t+1];return t!==-1&&n!==void 0&&n!==``&&n!==W&&r!==void 0&&r!==``&&r!==W?t:-1},X=(e,t)=>!no(e)&&(t||!e.startsWith(`.`)),Z=(e,t,n,r,i)=>{for(let a=t;a<n;){if(e.charCodeAt(a)===46){if(!r)return!0;let t=e.charCodeAt(a+1)===46?a+2:a+1;if(t>=n||Q(e.charCodeAt(t),i))return!0}let t=io(e,a,i);if(t===-1)return!1;for(a=t+1;a<n&&Q(e.charCodeAt(a),i);)a++}return!1},Q=(e,t)=>t===`/`?e===47:t===`\\`?e===92:e===47||e===92,io=(e,t,n)=>{if(n!==`both`)return e.indexOf(n,t);let r=e.indexOf(`/`,t),i=e.indexOf(`\\`,t);return r===-1?i:i===-1?r:Math.min(r,i)},ao=(e,t,n)=>n===`both`?Math.max(e.lastIndexOf(`/`,t),e.lastIndexOf(`\\`,t)):e.lastIndexOf(n,t),oo={};var $=class{options;set;pattern;windowsPathsNoEscape;nonegate;negate;comment;empty;preserveMultipleSlashes;partial;globSet;globParts;nocase;isWindows;platform;windowsNoMagicRoot;maxGlobstarRecursion;#e;#t;#n;#r;#i=[];#a=[];#o=[];#s=/* @__PURE__ */ new Map;#c=!1;#l;#u=/* @__PURE__ */ new WeakMap;constructor(e,t={}){I(e),t||={},this.options=t,this.maxGlobstarRecursion=z(t.maxGlobstarRecursion)??200,this.pattern=e,this.platform=t.platform||U,this.isWindows=this.platform===`win32`,this.windowsPathsNoEscape=!!t.windowsPathsNoEscape||t[ur]===!1,this.windowsPathsNoEscape&&(this.pattern=this.pattern.replace(/\\/g,`/`)),this.preserveMultipleSlashes=!!t.preserveMultipleSlashes,this.negate=!1,this.nonegate=!!t.nonegate,this.comment=!1,this.empty=!1,this.partial=!!t.partial,this.nocase=!!this.options.nocase,this.windowsNoMagicRoot=t.windowsNoMagicRoot===void 0?!!(this.isWindows&&this.nocase):t.windowsNoMagicRoot,this.globSet=[],this.globParts=[],this.set=[],this.#e=!this.preserveMultipleSlashes,this.#n=(t.optimizationLevel??1)>=2;let n=t.normalize;this.#r=n===!0?`NFC`:n||void 0,this.make();let r=this.set.map(e=>this.#f(e));this.#o=this.set.map((e,t)=>this.#e&&e.length-1>r[t]),this.#i=this.set.map((e,t)=>{let n=this.#o[t]?e.length-1:e.length,i=e.slice(r[t]+1,n).filter(e=>typeof e==`string`&&!!e);return[...new Set(i)]}),this.#t=this.#i.some(e=>e.length),this.#a=this.set.map((e,n)=>{let[i,a,o]=e;if(this.#o[n]&&e.length===2&&i===W&&a!==W)return`tail`;if(this.#o[n]&&t.matchBase&&e.length===1&&i!==W&&i!==``)return`base`;if(this.#e&&r[n]===-1){if(e.length===3&&i===W&&o===W&&a!==W&&a!==``&&this.maxGlobstarRecursion>0)return`mid`;if(e.length===2&&a===W&&i!==W&&i!==``)return`head`}})}#d(e){return this.#r?e.normalize(this.#r):e}#f(e){if(!this.isWindows)return-1;if(J(e[0]))return 0;let t=e[0]===``&&e[1]===``&&e[2]===`?`;if(t&&J(e[3]))return 3;let n=ro(e);return n===-1?t?2:-1:n+1}hasMagic(){if(this.options.magicalBraces&&this.set.length>1)return!0;for(let e of this.set)for(let t of e)if(typeof t!=`string`)return!0;return!1}make(){let e=this.pattern,t=this.options;if(!t.nocomment&&e.charAt(0)===`#`){this.comment=!0;return}if(!e){this.empty=!0;return}this.parseNegate(),this.globSet=[...new Set(this.#E())];let n=this.globSet.map(e=>this.#D(e));this.globParts=this.preprocess(n),this.#c=!0;let r=this.globParts.map((e,t,n)=>{if(this.isWindows&&this.windowsNoMagicRoot){let t=e[2]===`?`&&Y(e[3])?6:4;if(e[0]===``&&e[1]===``&&(e[2]===`?`||!aa.test(e[2]))&&e.slice(3,t).every(e=>!aa.test(e)))return[...e.slice(0,t).map(e=>this.#d(e)),...e.slice(t).map(e=>this.parse(e))];if(J(e[0]))return[this.#d(e[0]),...e.slice(1).map(e=>this.parse(e))]}return e.map(e=>this.parse(e))});if(this.set=r.filter(e=>e.indexOf(!1)===-1),this.isWindows)for(let e=0;e<this.set.length;e++){let t=this.set[e];t[0]===``&&t[1]===``&&this.globParts[e][2]===`?`&&(J(t[3])||Y(this.globParts[e][3]))&&(Y(this.globParts[e][3])&&(t[3]=`UNC`),t[2]=`?`)}t.noext||this.mergeRows(),this.#c=!1,this.set.forEach((e,t)=>{for(let n=0;n<e.length;n++)e[n]===oo&&(e[n]=this.parse(this.globParts[t][n]))})}mergeRows(){let e=!0,t=4*this.set.length;for(;e&&t>0;){if(e=!1,this.set.length<2)return;t-=this.set.length;let{keys:n,rekey:r}=this.#p(),i=Math.max(0,...this.set.map(e=>e.length)),a=this.set.length+1;for(let t=0;t<i;t++){let i=/* @__PURE__ */ new Map;this.set.forEach((e,r)=>{if(!(e[t]instanceof cr||e[t]===oo)||!ua(this.globParts[r][t]))return;let{pre:o,suf:s}=n[r],c=o[t]*a+s[t+1],l=i.get(c);l?l.push(r):i.set(c,[r])});let o=/* @__PURE__ */ new Set;for(let e of i.values()){if(e.length<2)continue;let[n,...i]=e,a=`@(${e.map(e=>this.globParts[e][t]).join(`|`)})`;if(!(a.length>65536||ca(a)>256)){this.globParts[n][t]=a,this.set[n][t]=this.parse(a),r(n,t);for(let e of i)o.add(e)}}if(o.size){if(e=!0,this.set=this.set.filter((e,t)=>!o.has(t)),this.globParts=this.globParts.filter((e,t)=>!o.has(t)),this.set.length<2)return;n=n.filter((e,t)=>!o.has(t))}}}}#p(){let e=/* @__PURE__ */ new Map,t=t=>{let n=e.get(t);return n===void 0&&e.set(t,n=e.size),n},n=this.globParts.map(e=>e.map(t)),r=e.size+this.globParts.length,i=Math.max(0,...n.map(e=>e.length)),a=n.map(e=>({pre:[0],suf:Array(e.length+1).fill(0)})),o=[];for(let e=0;e<i;e++){let t=/* @__PURE__ */ new Map;o.push(t),n.forEach((n,i)=>{if(e>=n.length)return;let{pre:o}=a[i],s=o[e]*r+n[e],c=t.get(s);c===void 0&&t.set(s,c=t.size+1),o.push(c)})}for(let e=i-1;e>=0;e--){let t=/* @__PURE__ */ new Map;n.forEach((n,i)=>{if(e>=n.length)return;let{suf:o}=a[i],s=o[e+1]*r+n[e],c=t.get(s);c===void 0&&t.set(s,c=t.size+1),o[e]=c})}return{keys:a,rekey:(e,n)=>{let i=this.globParts[e],{pre:s}=a[e];for(let e=n;e<i.length;e++){let n=o[e],a=s[e]*r+t(i[e]),c=n.get(a);c===void 0&&n.set(a,c=n.size+1),s[e+1]=c}}}}preprocess(e){if(this.options.noglobstar)for(let t of e)for(let e=0;e<t.length;e++)t[e]===`**`&&(t[e]=`*`);let{optimizationLevel:t=1}=this.options;return t>=2?(e=this.firstPhasePreProcess(e),e=this.secondPhasePreProcess(e)):e=t>=1?this.levelOneOptimize(e):this.adjascentGlobstarOptimize(e),e}adjascentGlobstarOptimize(e){return e.map(e=>{let t=-1;for(;(t=e.indexOf(`**`,t+1))!==-1;){let n=t;for(;e[n+1]===`**`;)n++;n!==t&&e.splice(t,n-t)}return e})}levelOneOptimize(e){return e.map(e=>{let t=this.#f(e)+1;return(e=e.reduce((e,n)=>{let r=e[e.length-1];return n===`**`&&r===`**`?e:n===`..`&&e.length>t&&r&&r!==`..`&&r!==`.`&&r!==`**`?(e.pop(),e):(e.push(n),e)},[])).length===0?[``]:e})}#m(e){let t=!this.isWindows||!e.includes(`\\`)?`/`:e.includes(`/`)?`both`:`\\`,n=this.#e?0:-1,r=``,i=0,a,o=0,s=!!this.options.dot;e:for(let c=0;c<this.set.length;c++){let l=this.set[c],u=l[l.length-1],d=n!==-1&&this.#o[c]&&u!==W;if(d&&n===0){let s=ao(e,e.length,t);if(i=s+1,(r=e.slice(i))===``&&s>=0){let n=s;for(;n>0&&Q(e.charCodeAt(n-1),t);)n--;o=n===0?0:ao(e,n-1,t)+1,a=e.slice(o,n)}let c=this.#n&&(no(r)||r===``&&a!==void 0&&no(a));n=c?-1:1,d=!c}let f=-1;if(d&&typeof u==`string`&&(f=to(u,r,i,a,o))===-1)continue;if(this.#t){for(let t of this.#i[c])if(!e.includes(t))continue e}if(d&&typeof u==`object`&&(f=to(u,r,i,a,o))===-1)continue;let p=this.#a[c];if(p===`base`&&d)return`yes`;if(p===`tail`&&d){if(this.#n&&Z(e,0,f,!0,t))return`maybe`;if(!Z(e,0,f,s,t))return`yes`}else if(p===`mid`||p===`head`){let n=this.#g(e,l,p===`head`,s,t);if(n!==`no`)return n}else return`maybe`}return`no`}#h(e,t,n){let r=!!this.options.dot,i=e.length;if(n===`head`){if(i<2||!q(t[0],e[0]))return!1;for(let t=1;t<i;t++)if(!X(e[t],r))return!1;return!0}let a=t[1];if(n===`tail`){let t=i-1;if(!q(a,e[t])&&(e[t]!==``||i===1||!q(a,e[--t])))return!1;for(let n=0;n<t;n++)if(!X(e[n],r))return!1;return!0}for(let t=0;t<i;t++){if(q(a,e[t])&&t+1<i){let n=t+1;for(;n<i&&X(e[n],r);)n++;if(n===i)return!0}if(!X(e[t],r))return!1}return!1}#g(e,t,n,r,i){if(this.#n&&Z(e,0,e.length,!0,i))return`maybe`;let a=t[+!n],o=0;for(let t=io(e,o,i);t!==-1;t=io(e,o,i)){let s=t+1;for(;s<e.length&&Q(e.charCodeAt(s),i);)s++;if((typeof a==`string`?t-o===a.length&&e.startsWith(a,o):t>o&&a.testUnchecked(e.slice(o,t)))&&!Z(e,s,e.length,r,i))return`yes`;if(n||Z(e,o,s,r,i))return`no`;o=s}return`no`}#_(e){let t=da;return t?.f===e&&t.isWindows===this.isWindows&&t.preserveMultipleSlashes===this.preserveMultipleSlashes&&t.normalize===this.#r?t:void 0}#v(e){let{isWindows:t,preserveMultipleSlashes:n}=this,r=this.#D(t?e.split(`\\`).join(`/`):e),i=this.#r;return i&&(r=r.map(e=>e.normalize(i))),da={f:e,isWindows:t,preserveMultipleSlashes:n,normalize:i,parts:r}}#y(e,t){return this.isWindows&&t===2&&e[t]===`.`&&e[0]===``&&e[1]===``}#b(e){let t=[...e],n=!1;do{if(n=!1,!this.preserveMultipleSlashes){for(let e=1;e<t.length-1;e++){let r=t[e];e===1&&r===``&&t[0]===``||this.#y(t,e)||(r===`.`||r===``)&&(n=!0,t.splice(e,1),e--)}t[0]===`.`&&t.length===2&&(t[1]===`.`||t[1]===``)&&(n=!0,t.pop())}let e=this.#f(t)+1,r=e;for(;(r=t.indexOf(`..`,r+1))!==-1;){let i=t[r-1];i&&i!==`.`&&i!==`..`&&(n=!0,t.splice(r-1,2),r=Math.max(r-2,e))}}while(n);return t.length===0?[``]:t}firstPhasePreProcess(e){let t=z(this.options.braceExpandMax)??R,n=0,r=!1;do{r=!1;for(let i of e){let a=-1;for(;(a=i.indexOf(`**`,a+1))!==-1;){let o=a;for(;i[o+1]===`**`;)o++;o>a&&i.splice(a+1,o-a);let s=i[a+1],c=i[a+2],l=i[a+3];if(s!==`..`||!c||c===`.`||c===`..`||!l||l===`.`||l===`..`)continue;let u=i.length-1;if(e.length>=t||n+u>1e6)throw RangeError(`optimizationLevel 2: too many patterns from '**/..'`);r=!0,i.splice(a,1);let d=i.slice(0);d[a]=`**`,n+=u,e.push(d),a--}if(!this.preserveMultipleSlashes){for(let e=1;e<i.length-1;e++){let t=i[e];e===1&&t===``&&i[0]===``||this.#y(i,e)||(t===`.`||t===``)&&(r=!0,i.splice(e,1),e--)}i[0]===`.`&&i.length===2&&(i[1]===`.`||i[1]===``)&&(r=!0,i.pop())}let o=this.#f(i)+1,s=o;for(;(s=i.indexOf(`..`,s+1))!==-1;){let e=i[s-1];if(e&&e!==`.`&&e!==`..`&&e!==`**`){r=!0;let e=s===1&&i[s+1]===`**`?[`.`]:[];i.splice(s-1,2,...e),i.length===0&&i.push(``),s=Math.max(s-2,o)}}}}while(r);return e}secondPhasePreProcess(e){let t=/* @__PURE__ */ new Set,n=e.filter(e=>{let n=e.join(`/`);return!t.has(n)&&(t.add(n),!0)}),r=/* @__PURE__ */ new Map;for(let e of n){let t=[];for(let n=0;n<e.length;n++)e[n]===`*`&&t.push(n);t.length&&r.set(t.join(`,`),t)}if(!r.size||n.length*r.size>1e5)return n;let{dot:i}=this.options;return n.filter(e=>{for(let n of r.values()){if(n[n.length-1]>=e.length)continue;let r=[...e],a=!0,o=!1;for(let t of n){let n=e[t];if(n!==`*`){if(!n||n===`**`||n===`.`||n===`..`||!i&&n.startsWith(`.`)){a=!1;break}r[t]=`*`,o=!0}}if(a&&o&&t.has(r.join(`/`)))return!1}return!0})}parseNegate(){if(this.nonegate)return;let e=this.pattern,t=!1,n=0;for(let r=0;r<e.length&&e.charAt(r)===`!`;r++)t=!t,n++;n&&(this.pattern=e.slice(n)),this.negate=t}#x(e,t,n,r){let i=0,a=0,o=this.isWindows?ro(t):-1,s=o===-1?-1:ro(n);if(s!==-1){let e=n[s],r=n[s+1];typeof e!=`string`||typeof r!=`string`?(i=o,a=s):t[o].toLowerCase()===e.toLowerCase()&&t[o+1].toLowerCase()===r.toLowerCase()&&(i=o+2,a=s+2)}else if(this.isWindows){let t=typeof e[0]==`string`&&/^[a-z]:$/i.test(e[0]),r=!t&&e[0]===``&&e[1]===``&&e[2]===`?`&&/^[a-z]:$/i.test(e[3]),o=typeof n[0]==`string`&&/^[a-z]:$/i.test(n[0]),s=!o&&n[0]===``&&n[1]===``&&n[2]===`?`&&typeof n[3]==`string`&&/^[a-z]:$/i.test(n[3]),c=r?3:t?0:void 0,l=s?3:o?0:void 0;if(typeof c==`number`&&typeof l==`number`){let[t,r]=[e[c],n[l]];t.toLowerCase()===r.toLowerCase()&&(a=l+1,i=c+1)}}return e=t,n.includes(W)?this.#S(e,n,r,i,a):this.#T(e,n,r,i,a)}#S(e,t,n,r,i){let{head:a,body:o,tail:s,segments:c}=this.#C(t,n,i);if(a.length){let t=r+a.length;if(!this.#T(e,a,n,r,0,t))return!1;r+=a.length,i+=a.length}let l=0;if(s.length){if(s.length+r>e.length)return!1;let t=e.length-s.length;if(this.#T(e,s,n,t,0))l=s.length;else{if(e[e.length-1]!==``||r+s.length===e.length||(t--,!this.#T(e,s,n,t,0)))return!1;l=s.length+1}}if(!o.length){let t=!!l;for(let n=r;n<e.length-l;n++){let r=String(e[n]);if(t=!0,r===`.`||r===`..`||!this.options.dot&&r.startsWith(`.`))return!1}return n||t}return!!this.#w(e,c,e.length-l,r,0,n,0,!!l,Array(c.length).fill(-1))}#C(e,t,n){let r=this.#u.get(e);r||(r=[],this.#u.set(e,r));let i=n*2+ +!!t,a=r[i];if(a)return a;let o=e.indexOf(W,n),s=e.lastIndexOf(W),c=e.slice(n,o),l=e.slice(o+1,t?void 0:s),u=t?[]:e.slice(s+1),d=[[[],0]],f=d[0],p=0,m=[0];for(let e of l)e===W?(m.push(p),f=[[],0],d.push(f)):(f[0].push(e),p++);d.forEach((e,t)=>{e[1]=p-m[t]});let h={head:c,body:l,tail:u,segments:d};return r[i]=h,h}#w(e,t,n,r,i,a,o,s,c){let l=t[i];if(!l){if(a)return r>=n||r===n-1&&e[r]===``;for(let t=r;t<n;t++){s=!0;let n=e[t];if(n===`.`||n===`..`||!this.options.dot&&n.startsWith(`.`))return!1}return s}let[u,d]=l,f=a?n:n-d;for(;r<=f;){if(r<=c[i])return!1;if(c[i]=r,this.#T(e,u,a,r,0,r+u.length)&&o<this.maxGlobstarRecursion){let l=this.#w(e,t,n,r+u.length,i+1,a,o+1,s,c);if(l!==!1)return l}if(r===f)break;let l=e[r];if(l===`.`||l===`..`||!this.options.dot&&l.startsWith(`.`))return!1;r++}return a||null}#T(e,t,n,r,i,a=e.length){let o,s,c,l;for(o=r,s=i,l=Math.min(a,e.length),c=t.length;o<l&&s<c;o++,s++){let n=t[s],r=e[o];if(n===!1||n===W||!q(n,r))return!1}if(o===l&&s===c)return!0;if(o===l)return n;if(s===c)return o===l-1&&e[o]===``;throw Error(`wtf?`)}braceExpand(){return K(this.pattern,this.options)}#E(){let{pattern:e}=this;if(this.options.nobrace)return this.braceExpand();let t=57344;for(;e.includes(String.fromCharCode(t));)if(++t>63743)return this.braceExpand();let n=String.fromCharCode(t),r=!1,i=e.replace(na,(e,t,i)=>{let a=Number(t),o=Number(i);return!Number.isSafeInteger(a)||!Number.isSafeInteger(o)||Math.abs(a-o)+1<100?e:(r=!0,`${n}${t}..${i}${n}`)});if(!r)return this.braceExpand();let a=K(i,this.options);for(let e of a)for(let t of e.split(`/`)){let e=t.indexOf(`[`);if(e!==-1&&e<t.lastIndexOf(n)||!this.options.noext&&ra(t,n))return this.braceExpand()}return this.#l=n,a}parse(e){I(e);let t=this.options;if(e===`**`)return W;if(e===``)return``;let{nocase:n,nocaseMagicOnly:r,noext:i=!1,dot:a,normalize:o}=t,s=this.#l,c=s&&e.includes(s)?void 0:sa(e,i);if(c!==void 0&&(!n||r||e.toUpperCase()===e.toLowerCase()))return this.#d(c);if(this.#c)return oo;let l=this.#s.get(e);return l||(i||la(e),l=new cr(e,{nocase:n,noext:i,dot:a,normalize:o,...s&&{rangeMark:s}}),this.#s.set(e,l)),l}#D(e){return this.preserveMultipleSlashes?e.split(`/`):this.isWindows&&/^\/\/[^/]+/.test(e)?[``,...e.split(/\/+/)]:e.split(/\/+/)}match(e,t=this.partial){if(this.comment)return!1;if(this.empty)return e===``;if(e===`/`&&t)return!0;let n=this.options,r=this.#_(e);if(!r){if(!t&&!this.#r&&(this.#e||this.#t)&&eo!==e){eo=e;let t=this.#m(e);if(t===`no`)return!n.flipNegate&&this.negate;if(t===`yes`)return n.flipNegate?!0:!this.negate}r=this.#v(e)}let i=r.parts,a=this.#n?r.resolved??=this.#b(i):i,o=this.set,s=i[i.length-1];if(!s)for(let e=i.length-2;!s&&e>=0;e--)s=i[e];for(let e=0;e<o.length;e++){let r=o[e],c=t?void 0:this.#a[e];if(c===`base`?q(r[0],s):c?this.#h(a,r,c):n.matchBase&&r.length===1?this.#x([s],[s],r,t):this.#x(i,a,r,t))return n.flipNegate?!0:!this.negate}return!n.flipNegate&&this.negate}static defaults(e){return B.defaults(e).Minimatch}};B.Minimatch=$,B.escape=lr,B.unescape=L;
+if(o.length===1){let r=[],i=T(l,u,y+o[0],[``],t,n,f&&!v.post.length,s,r);if(s.remaining<0)return b();if(l=i,u=r,!v.post.length)break;e=v.post,m=m.slice(v.end+1);continue}}let c=f&&!v.post.length&&!y;for(let e=0;c&&e<l.length;e++)l[e]&&(c=!1);w=[];let d=0;e:for(let e=0;e<o.length;e++){let l=E(o[e],t,n,r,i+1,a,s,!1);if(s.remaining<0)return b();for(let e=0;e<l.length;e++){let r=l[e];if(c&&!r)continue;let i=x(r,s);if(w.length>=t||d+i>n)break e;w.push(r),d+=i}}}let D=[],et=T(l,u,y,w,t,n,f&&!v.post.length,s,D);if(s.remaining<0)return b();if(l=et,u=D,!v.post.length)break;e=v.post,m=m.slice(v.end+1)}return l}const D=(e,t)=>e===t?{t:`lit`,ch:String(e)}:{t:`class`,re:RegExp(`^[${e}-${t}]$`)},et=(e,t)=>t.map(t=>[D(e,e),...t]),O=(e,t)=>{let n=0;for(;n<e.length&&e[n]===t[n];)n++;if(n){let r=Array.from(e.slice(0,n),e=>D(+e,+e));return O(e.slice(n),t.slice(n)).map(e=>[...r,...e])}if(!e)return[[]];let r=+e[0],i=+t[0],a=e.slice(1),o=t.slice(1),s=`0`.repeat(a.length),c=`9`.repeat(a.length),l=[];a!==s&&l.push(...et(r++,O(a,c)));let u=o===c?[]:et(i--,O(s,o));return r<=i&&l.push([D(r,i),...Array.from(a,()=>D(0,9))]),l.push(...u),l},tt=(e,t,n)=>{if(n)return O(String(e).padStart(n,`0`),String(t).padStart(n,`0`));let r=[];for(let n=String(e).length;n<=String(t).length;n++){let i=Math.max(e,n===1?0:10**(n-1)),a=Math.min(t,10**n-1);r.push(...O(String(i),String(a)))}return r},nt=(e,t)=>{let n=Number(e),r=Number(t);if(!Number.isSafeInteger(n)||!Number.isSafeInteger(r))return;n>r&&([n,r]=[r,n]);let i=/^-?0\d/.test(e)||/^-?0\d/.test(t)?Math.max(e.length,t.length):0,a=[];if(n<0){let e=tt(Math.max(-r,1),-n,i&&i-1);a.push(...e.map(e=>[{t:`lit`,ch:`-`},...e]))}return r>=0&&a.push(...tt(Math.max(n,0),r,i)),a},rt={"[:alnum:]":[`\\p{L}\\p{Nl}\\p{Nd}`],"[:alpha:]":[`\\p{L}\\p{Nl}`],"[:ascii:]":[`\\x00-\\x7f`],"[:blank:]":[`\\p{Zs}\\t`],"[:cntrl:]":[`\\p{Cc}`],"[:digit:]":[`\\p{Nd}`],"[:graph:]":[`\\p{Z}\\p{C}`,!0],"[:lower:]":[`\\p{Ll}`],"[:print:]":[`\\p{C}`,!0],"[:punct:]":[`\\p{P}\\p{S}`],"[:space:]":[`\\p{Z}\\t\\r\\n\\v\\f`],"[:upper:]":[`\\p{Lu}`],"[:word:]":[`\\p{L}\\p{Nl}\\p{Nd}\\p{Pc}`],"[:xdigit:]":[`A-Fa-f0-9`]},k=e=>e.replace(/[[\]\\^-]/g,`\\$&`),it=/$./,at=/^./su,ot=(e,t,n=!1,r)=>{let i=e=>{let t=r?e.normalize(r):e;return[...t].length===1?t:e},a=t;if(e.charAt(a)!==`[`)throw Error(`not in a brace expression`);let o=[],s=[],c=a+1,l=!1,u=!1,d=!1,f=a,p=``,m=!1;e:for(;c<e.length;){let t=String.fromCodePoint(e.codePointAt(c));if((t===`!`||t===`^`)&&c===a+1){d=!0,c++;continue}if(t===`]`&&l&&!u){f=c+1;break}if(l=!0,t===`\\`&&!u){u=!0,c++;continue}if(t===`[`&&!u){for(let[t,[n,r]]of Object.entries(rt))if(e.startsWith(t,c)){p&&(m=!0),c+=t.length,r?s.push(n):o.push(n);continue e}}u=!1;let n=i(t);p?(n.codePointAt(0)>p.codePointAt(0)?o.push(k(p)+`-`+k(n)):n===p&&o.push(k(n)),p=``,c+=t.length):e.startsWith(`-]`,c+t.length)?(o.push(k(n+`-`)),c+=t.length+1):e.startsWith(`-`,c+t.length)?(p=n,c+=t.length+1):(o.push(k(n)),c+=t.length)}if(f<c)return[it,0];if(m||!o.length&&!s.length)return[d&&!m?at:it,f-a];let h=`[`+(d?`^`:``)+o.join(``)+`]`,g=`[`+(d?``:`^`)+s.join(``)+`]`,_=`^`+(o.length&&s.length?`(`+h+`|`+g+`)`:o.length?h:g);return[new RegExp(_,n?`iu`:`u`),f-a]},st={t:`match`,id:0},A=e=>({t:`lit`,ch:e}),ct=e=>e.replace(/[\\^$.*+?()[\]{}|/]/g,`\\$&`),lt=e=>RegExp(`^${ct(e)}$`,`iu`),j=/* @__PURE__ */ new Map,ut=e=>{let t=j.get(e);return t||(t=lt(e),j.size>=1e3&&j.clear(),j.set(e,t)),t},dt=(e,t)=>{if(t===e.ch)return!0;if(!e.re)return!1;let n=t.charCodeAt(0);if(n>=128)return e.re.test(t);let r=e.ascii??=/* @__PURE__ */ new Uint8Array(128);return r[n]||=e.re.test(t)?1:2,r[n]===1},en=(e,t,n,r,i)=>{let a=[];for(let o=0;o<e.length;){let s=String.fromCodePoint(e.codePointAt(o));if(i){let t=s===`\\`&&e.startsWith(i,o+1)?1:0;if(t||s===i){let n=o+t+i.length,r=e.indexOf(i,n),s=/^(-?\d+)\.\.(-?\d+)$/.exec(e.slice(n,r)),c=r!==-1&&s&&nt(s[1],s[2]);if(c){a.push({t:`ext`,type:`@`,alts:c}),o=r+i.length;continue}}}if(s===`\\`){let t=e.codePointAt(o+1),n=t===void 0?s:String.fromCodePoint(t);a.push(A(n)),o+=1+n.length}else{if(s===`[`){let[n,i]=ot(e,o,t,r);if(i){a.push({t:`class`,re:n}),o+=i;continue}}!n&&`!?+*@`.includes(s)&&e[o+1]===`(`?(a.push({t:`open`,type:s}),o+=2):(a.push(!n&&s===`|`?{t:`bar`}:!n&&s===`)`?{t:`close`}:s===`*`?{t:`star`}:s===`?`?{t:`any`}:A(s)),o+=s.length)}}return a},tn=e=>{let t=/* @__PURE__ */ new Map,n=[];return e.forEach((e,r)=>{e.t===`open`?n.push(r):e.t===`close`&&n.length&&t.set(n.pop(),r)}),t},nn=(e,t,n,r,i)=>{let a=[],o=[a];for(let s=n;s<r;s++){let n=e[s],r=t.get(s);if(n.t===`open`&&r!==void 0){let i=nn(e,t,s+1,r,!1);a.push({t:`ext`,type:n.type,alts:i}),s=r}else n.t===`bar`&&!i?o.push(a=[]):n.t===`open`?a.push(A(n.type),A(`(`)):n.t===`bar`?a.push(A(`|`)):n.t===`close`?a.push(A(`)`)):a.push(n)}return o},rn=(e,t)=>{let n=[],r=``,i=()=>{for(let e of r.normalize(t))n.push(A(e));r=``};for(let a of e)a.t===`lit`?r+=a.ch:(i(),n.push(a.t===`ext`?{...a,alts:a.alts.map(e=>rn(e,t))}:a));return i(),n},an=(e,t)=>{let n=1,r=e=>({t:`split`,id:n++,out:e}),i=(e,t)=>e.reduceRight((e,t)=>a(t,e),t),a=(e,a)=>{switch(e.t){case`lit`:let r=t?ut(e.ch):void 0;return{t:`lit`,id:n++,ch:e.ch,re:r,next:a};case`any`:case`star`:return{t:e.t,id:n++,next:a};case`class`:return{t:`class`,id:n++,re:e.re,next:a}}let o=t=>e.alts.map(e=>i(e,t));switch(e.type){case`@`:return r(o(a));case`?`:return r([a,...o(a)]);case`!`:return{t:`neg`,id:n++,sub:r(o(st)),next:a}}let s=r([]),c=r(o(s));return s.out.push(a,c),e.type===`*`?s:c};return[i(e,st),n]},on=e=>{let t=[],n=/* @__PURE__ */ new Set,r=e=>e.t===`match`?`match`:String(e.id),i=(e,a)=>{if(e.t===`match`||n.has(e))return;n.add(e);let o=n=>t.push(`${a}${e.id}: ${n}`);switch(e.t){case`split`:o(`split -> ${e.out.map(r).join(`, `)}`);for(let t of e.out)i(t,a);return;case`neg`:return o(`!(${r(e.sub)}) -> ${r(e.next)}`),i(e.sub,a+`  `),i(e.next,a);case`lit`:o(`${JSON.stringify(e.ch)} -> ${r(e.next)}`);break;case`class`:o(`${e.re} -> ${r(e.next)}`);break;default:o(`${e.t===`any`?`?`:`*`} -> ${r(e.next)}`)}i(e.next,a)};return i(e,``),[`start -> ${r(e)}`,...t].join(`
+`)};var sn=class{gen;threads=[];match=!1;runs=[];byNeg=/* @__PURE__ */ new Map;ids=[];constructor(e){this.gen=e}get dead(){return!this.threads.length&&!this.match&&!this.runs.length}};let cn=0,ln=0;const M=(e=1)=>{if((cn+=e)>ln)throw RangeError(`pattern is too complex to match`)},un=(e,t)=>{if(M(),e.ids.length!==t.ids.length||e.runs.length!==t.runs.length)return!1;for(let n=0;n<e.ids.length;n++)if(M(),e.ids[n]!==t.ids[n])return!1;return e.runs.every(e=>t.byNeg.get(e.neg)?.some(t=>un(t.state,e.state)))},dn=e=>({has:new Float64Array(e),seen:new Float64Array(e),gen:0});var N=class{dots;dotStart;#e;constructor(e,t,n){this.dots=e,this.dotStart=t,this.#e=n}state(){return new sn(++this.#e.gen)}done(e){return M(e.threads.length+1),e.ids=e.threads.map(e=>e.id).sort((e,t)=>e-t),e.match&&e.ids.unshift(st.id),e}#t(e,t){let{seen:n}=this.#e;return n[t.id]!==e.gen&&(n[t.id]=e.gen,!0)}#n(e,t){let{has:n}=this.#e;return n[t.id]!==e.gen&&(n[t.id]=e.gen,e.threads.push(t),!0)}restricted(e,t){return t&&(this.dots||this.dotStart&&e===0)}add(e,t,n,r){switch(M(),t.t){case`split`:if(!this.#t(e,t))return;for(let i of t.out)this.add(e,i,n,r);return;case`neg`:if(!this.#t(e,t))return;let i=this.state();return this.add(i,t.sub,n,!1),this.done(i),this.addRun(e,{t:`run`,neg:t,state:i},n,r);case`star`:if(this.restricted(n,r))return;this.#n(e,t)&&this.add(e,t.next,n,r);return;case`match`:e.match=!0;return;default:this.#n(e,t)}}addRun(e,t,n,r){let i=e.byNeg.get(t.neg);if(!i)e.byNeg.set(t.neg,[t]);else{for(let e of i)if(un(e.state,t.state))return;i.push(t)}e.runs.push(t),t.state.match||this.add(e,t.neg.next,n,r)}step(e,t,n,r){let i=this.state();for(let a of e.threads)switch(a.t){case`lit`:dt(a,t)&&this.add(i,a.next,n+1,r);break;case`any`:this.restricted(n,r)||this.add(i,a.next,n+1,r);break;case`class`:!this.restricted(n,r)&&a.re.test(t)&&this.add(i,a.next,n+1,r);break;case`star`:this.restricted(n,r)||this.add(i,a,n+1,r)}if(!this.restricted(n,r))for(let a of e.runs){if(a.state.dead){this.addRun(i,a,n+1,r);continue}let e=this.step(a.state,t,n,!1);this.addRun(i,{t:`run`,neg:a.neg,state:e},n+1,r)}return this.done(i)}};const er=e=>{M(e.ids.length+1);let t=e.ids.join();return e.runs.length?`${t}|${e.runs.map(e=>`${e.neg.id}(${er(e.state)})`).sort().join(`|`)}`:t};var index_min_tr=class{#e;#t=/* @__PURE__ */ new Map;#n=0;#r;#i;#a;#o;constructor(e,t){this.#e=e,this.#a=new N(!1,!1,t),this.#o=new N(!1,!0,t)}#s(e){return{state:e,match:e.match,dead:e.dead,next:/* @__PURE__ */ new Map}}#c(e){this.#n>262144&&this.#l();let t=er(e),n=this.#t.get(t);if(n)return n;let r=this.#s(e);return this.#t.set(t,r),this.#n+=t.length+1,r}#l(){this.#t.clear(),this.#n=0,this.#r=void 0,this.#i=void 0}start(e){if(e){if(this.#i)return this.#i;let e=this.#o.state();return this.#o.add(e,this.#e,0,!0),this.#i=this.#s(this.#o.done(e))}if(this.#r)return this.#r;let t=this.#a.state();return this.#a.add(t,this.#e,0,!0),this.#r=this.#c(this.#a.done(t))}next(e,t){let n=t.charCodeAt(0),r=n<128?void 0:e.next.get(t);if(r)return r;let i=e===this.#i?this.#c(this.#o.step(e.state,t,0,!0)):this.#c(this.#a.step(e.state,t,1,!0));return n<128?(e.ascii||(e.ascii=Array(128),this.#n+=128),e.ascii[n]=i):e.next.set(t,i),this.#n++,i}};const nr=e=>{let t=[];for(let n=e;n.t!==`match`;n=n.next){if(n.t===`split`||n.t===`neg`)return;t.push(n)}return t},rr=(e,t,n,r)=>{let i=e.length-1;for(;i>=0&&e[i].t!==`star`;)i--;let a=0,o=n,s=-1,c=0;for(;o<r;){let n=e[a];if(n?.t===`star`){if(a===i){let t=r-(e.length-++a);if(t<o)return!1;o=t,s=-1;continue}s=a++,c=o;continue}let l=t[o];if(n&&(n.t===`any`||n.t===`lit`&&dt(n,l)||n.t===`class`&&n.re.test(l)))a++,o++;else{if(s===-1)return!1;a=s+1,o=++c}}for(;e[a]?.t===`star`;)a++;return a===e.length},ir=e=>{let t=0,n=0;for(let r of e){let[e,i]=ar(r);t+=e,n+=i}return[t,n]},ar=e=>{if(e.t===`star`)return[0,1/0];if(e.t!==`ext`)return[1,1];if(e.type===`!`)return[0,1/0];let t=e.alts.map(ir),n=Math.min(...t.map(e=>e[0])),r=Math.max(...t.map(e=>e[1])),i=r===0?0:1/0;return e.type===`@`?[n,r]:e.type===`?`?[0,r]:e.type===`*`?[0,i]:[n,i]},or=(e,t,n)=>{for(let r=0;r<e.length;r++)if(!dt(e[r],t[n+r]))return!1;return!0},sr=/[/\ud800-\udfff]/,cr=/[\ud800-\udfff]/,P=e=>cr.test(e)?[...e]:e,lr=e=>{if(e.includes(`/`))throw Error(`can only match a single path portion, got: `+e)};var ur=class{pattern;options;#e;#t;#n;#r;#i;#a=!1;#o;#s;#c=!1;#l=0;#u=1/0;#d=[];#f=[];#p;#m;#h=!1;#g;#_;constructor(e,t={}){if(e.includes(`/`))throw Error(`can only match a single path portion, got pattern: `+e);this.pattern=e,this.options=t;let{nocase:n=!1,noext:r=!1,normalize:i}=t;this.#_=i===!0?`NFC`:i||void 0;let a=/^[?*+@]\(\)$/.test(e),o=en(e,n,r||a,this.#_,t.rangeMark),[s]=nn(o,tn(o),0,o.length,!0);this.#_&&(s=rn(s,this.#_));let[c,l]=an(s,n);if(this.#e=c,this.#t=l,s.every(e=>e.t===`lit`))this.#i=s.map(e=>e.ch).join(``),this.#a=n;else{let e=e=>e.t===`lit`?n?{ch:e.ch,re:ut(e.ch)}:{ch:e.ch}:void 0;for(let t of s){let n=e(t);if(!n)break;this.#d.push(n)}for(let t=s.length-1;t>=0;t--){let n=e(s[t]);if(!n)break;this.#f.unshift(n)}this.#h=!!(this.#d.length||this.#f.length),n||(this.#p=this.#d.map(e=>e.ch).join(``),this.#m=this.#f.map(e=>e.ch).join(``)),this.#s=nr(this.#e)?.slice(this.#d.length,-this.#f.length||void 0),this.#c=!!this.#s?.every(e=>e.t===`star`||e.t===`any`);let[t,r]=ir(s);this.#l=t,this.#u=r}}test(e){return this.#_?(lr(e),this.#v(e.normalize(this.#_))):sr.test(e)?(lr(e),this.#v(e,[...e])):this.#v(e,e)}testUnchecked(e){return this.#v(this.#_?e.normalize(this.#_):e)}#v(e,t){if(this.#i!==void 0)return this.#a?(this.#o??=lt(this.#i)).test(e):e===this.#i;let n=this.#l,r=this.#u;if(t===void 0){let i=e.length,a=i+1>>1;if(i<n||a>r)return!1;(a<n||i>r)&&(t=P(e))}if(t!==void 0&&(t.length<n||t.length>r))return!1;let i=this.#d.length;if(this.#h){if(this.#p!==void 0&&this.#m!==void 0){if(!e.startsWith(this.#p)||!e.endsWith(this.#m))return!1}else{t??=P(e);let n=t.length-this.#f.length;if(!or(this.#d,t,0)||!or(this.#f,t,n))return!1}}let a=!this.options.dot&&e.startsWith(`.`);if(this.#s){if(e===`.`||e===`..`||a&&!i)return!1;if(this.#c)return!0;t??=P(e);let n=t.length-this.#f.length;return rr(this.#s,t,i,n)}if(t??=P(e),cn=0,ln=Math.min(16*(t.length+1)*this.#t,4194304),e===`.`||e===`..`){this.#n??=dn(this.#t);let e=this.#r??=new N(!0,!1,this.#n),n=e.state();e.add(n,this.#e,0,!0);let r=e.done(n);for(let n=0;n<t.length;n++)r=e.step(r,t[n],n,!0);return r.match}this.#n??=dn(this.#t);let o=this.#g??=new index_min_tr(this.#e,this.#n),s=o.start(a),c=t===e;for(let n=0;n<t.length;n++){if(s.dead)return!1;let r=c?e.charCodeAt(n):t[n].charCodeAt(0);s=s.ascii?.[r]??o.next(s,t[n])}return s.match}toString(){return on(this.#e)}};const F=e=>{if(typeof e!=`string`)throw TypeError(`invalid pattern`);if(e.length>65536)throw TypeError(`pattern is too long`)},dr=(e,{windowsPathsNoEscape:t=!1,allowWindowsEscape:n,magicalBraces:r=!1}={})=>{let i=t||n===!1,a=r?i?e.replace(/[?*()[\]{}]/g,`[$&]`):e.replace(/[?*()[\]\\{}]/g,`\\$&`):i?e.replace(/[?*()[\]]/g,`[$&]`):e.replace(/[?*()[\]\\]/g,`\\$&`),o=a.charAt(0);return o===`#`?(i?`[#]`:`\\#`)+a.slice(1):o===`!`?(i?`@(!)`:`\\!`)+a.slice(1):a},I=(e,{windowsPathsNoEscape:t=!1,allowWindowsEscape:n,magicalBraces:r=!0}={})=>{let i=t||n===!1;return i&&e.startsWith(`@(!)`)?`!`+I(e.slice(4),{windowsPathsNoEscape:i,magicalBraces:r}):r?i?e.replace(/\[([^/\\])\]/gu,`$1`):e.replace(/\\.|\[([^/\\])\]/gu,(e,t)=>t??e).replace(/\\([^/])/g,`$1`):i?e.replace(/\[([^/\\{}])\]/gu,`$1`):e.replace(/\\.|\[([^/\\{}])\]/gu,(e,t)=>t??e).replace(/\\([^/{}])/g,`$1`)},L=1e5,R=e=>Number.isFinite(e)?e:void 0,ei=`allowWindowsEscape`,z=(e,t,n)=>(F(t),!n?.nocomment&&t.charAt(0)===`#`?!1:di(t,n).match(e));let B=/* @__PURE__ */ new Map,ti=/* @__PURE__ */ new Map,ni=0,ri=0;const ii=4096,ai=(e,t)=>{let n=0;for(let t of e.globSet)if((n+=t.length+1)>ii)return n;let r=0;for(let t of e.globParts){for(let e of t)r+=e.length+1;if(r>ii)return r}return t.length+Math.max(n,r)},oi=e=>e===void 0?0:e?2:1,si=new Map(Object.keys({nobrace:0,nocomment:0,nonegate:0,noglobstar:0,noext:0,nonull:0,partial:0,dot:0,nocase:0,nocaseMagicOnly:0,magicalBraces:0,matchBase:0,flipNegate:0,preserveMultipleSlashes:0,windowsNoMagicRoot:0}).map((e,t)=>[e,24*3**t])),V=e=>JSON.stringify(li(e),(e,t)=>typeof t==`string`?`s`+t:typeof t==`number`&&!Number.isFinite(t)?`n`+t:t),ci=e=>{let t=0,n=!1;for(let r in e){let i=e[r];switch(r){case`windowsPathsNoEscape`:i&&(n=!0);break;case ei:i===!1&&(n=!0);break;case`platform`:{let n=i||H;if(n===H)break;if(n===`darwin`)t+=3;else if(n===`win32`)t+=6;else if(n===`linux`)t+=9;else return V(e);break}case`optimizationLevel`:if(i===void 0)break;t+=i>=2?1:i>=1?0:2;break;case`braceExpandMax`:if((R(i)??L)!==L)return V(e);break;case`maxGlobstarRecursion`:if((R(i)??200)!==200)return V(e);break;case`normalize`:if(i!==void 0)return V(e);break;default:t+=(si.get(r)??0)*oi(i)}}return n?t+12:t},li=e=>{let t=Object.create(null);for(let n in e)t[n]=e[n];return t},ui={},di=(e,t)=>{t||=ui;let n=ci(t),r=B.get(n)?.get(e);if(r)return r;r=ti.get(n)?.get(e)??new $(e,li(t));let i=ai(r,e);if(i>ii)return r;(ni>=256||ri+i>32768)&&(ti=B,B=/* @__PURE__ */ new Map,ni=0,ri=0);let a=B.get(n);return a||B.set(n,a=/* @__PURE__ */ new Map),a.set(e,r),ni++,ri+=i,r},H=typeof process==`object`&&process?process.env?.__MINIMATCH_TESTING_PLATFORM__||process.platform:`posix`,ea={win32:{sep:`\\`},posix:{sep:`/`}},ta=H===`win32`?ea.win32.sep:ea.posix.sep;z.sep=ta;const U=Symbol(`globstar **`);z.GLOBSTAR=U;const na=(e,t)=>{let n;return r=>(n??=di(e,t)).match(r)};z.filter=na;const W=(e,t={})=>{let n={};for(let r of[e,t])for(let e in r){let t=r[e];e===`__proto__`?Object.assign(n,{[e]:t}):n[e]=t}return n},ra=e=>{let t=!0;if(e&&typeof e==`object`)for(let n in e){t=!1;break}if(t)return z;let n=z;return Object.assign((t,r,i={})=>n(t,r,W(e,i)),{Minimatch:class extends n.Minimatch{constructor(t,n={}){super(t,W(e,n))}static defaults(t){return n.defaults(W(e,t)).Minimatch}},unescape:(t,r={})=>n.unescape(t,W(e,r)),escape:(t,r={})=>n.escape(t,W(e,r)),filter:(t,r={})=>n.filter(t,W(e,r)),defaults:t=>n.defaults(W(e,t)),braceExpand:(t,r={})=>n.braceExpand(t,W(e,r)),match:(t,r,i={})=>n.match(t,r,W(e,i)),sep:n.sep,GLOBSTAR:U})};z.defaults=ra;const G=(e,t={})=>(F(e),t.nobrace||!/\{(?:(?!\{).)*\}/s.test(e)?[e]:ce(t.windowsPathsNoEscape||t[ei]===!1?e.replace(/\\/g,`\\\\`).replace(/\[([{}])\]/g,`[\\$1]`):e.replace(/\\\\/g,`\\\\\\\\`),{max:R(t.braceExpandMax)}));z.braceExpand=G;const ia=/(?<![\\$])\{(-?\d+)\.\.(-?\d+)\}/g,aa=(e,t)=>{let n=[];for(let r=0;r<e.length;r++){let i=e.charAt(r);if(i===`\\`)r++;else if(i===t){if(n.some(e=>e!==`@`&&e!==`?`))return!0}else e.charAt(r+1)===`(`&&`!?+*@`.includes(i)?(n.push(i),r++):i===`)`&&n.pop()}return!1},oa=(e,t,n={})=>{let r=new $(t,n);return e=e.filter(e=>r.match(e)),r.options.nonull&&!e.length&&e.push(t),e};z.match=oa;const sa=(e,t)=>{let n=t+1;(e.charAt(n)===`!`||e.charAt(n)===`^`)&&n++;let r=!1;for(;n<e.length;n++){let t=e.charAt(n);if(t===`]`&&r)return n;r=!0,t===`\\`&&n++}return-1},ca=(e,t)=>{if(!t&&/^[?*+@]\(\)$/.test(e))return e;let n=``,r=!1;for(let i=0;i<e.length;i++){let a=e.charAt(i);if(a===`\\`)n+=e.charAt(++i)||a;else if(a===`*`||a===`?`)return;else if(a===`[`){let t=sa(e,i);if(t===-1){n+=a;continue}let o=e.slice(i+1,t);if(o.startsWith(`\\`)&&(o=o.slice(1)),[...o].length!==1||`!^`.includes(e.charAt(i+1)))return;if(o===`.`){if(!n)return;r=!0}n+=o,i=t}else if(!t&&`+@!`.includes(a)&&e.charAt(i+1)===`(`&&e.includes(`)`,i+2))return;else n+=a}return r&&K(n)?void 0:n},la=e=>{let t=0;for(let n=0;n<e.length-1;n++){let r=e.charAt(n);r===`\\`?n++:`+@!?*`.includes(r)&&e.charAt(n+1)===`(`&&(t++,n++)}return t},ua=e=>{if(la(e)>256)throw TypeError(`pattern has too many extglobs`)},da=e=>{if(/^[?*+@]\(\)$/.test(e)||e.includes(`[:`))return!1;let t=0;for(let n=0;n<e.length;n++){let r=e.charAt(n);if(r===`\\`){if(++n===e.length)return!1}else if(r===`[`){let t=sa(e,n);if(t===-1)return!1;n=t}else if(`+@!?*`.includes(r)&&e.charAt(n+1)===`(`)t++,n++;else if(r===`)`){if(!t--)return!1}else if(r===`|`&&!t)return!1}return!t};let eo,to;const K=e=>e===`.`||e===`..`,q=(e,t)=>typeof e==`string`?t===e:t!==``&&e.testUnchecked(t)&&!K(t),no=(e,t,n,r,i)=>q(e,t)?n:r!==void 0&&q(e,r)?i:-1,ro=/^(?:\\\.(?:\\?\.)?|\.\\\.)$/,J=e=>typeof e==`string`&&/^[a-z]:$/i.test(e),Y=e=>typeof e==`string`&&/^unc$/i.test(e),io=e=>{if(e[0]!==``||e[1]!==``)return-1;let t=e[2]===`?`?Y(e[3])?4:-1:2,n=e[t],r=e[t+1];return t!==-1&&n!==void 0&&n!==``&&n!==U&&r!==void 0&&r!==``&&r!==U?t:-1},X=(e,t)=>!K(e)&&(t||!e.startsWith(`.`)),Z=(e,t,n,r,i)=>{for(let a=t;a<n;){if(e.charCodeAt(a)===46){if(!r)return!0;let t=e.charCodeAt(a+1)===46?a+2:a+1;if(t>=n||Q(e.charCodeAt(t),i))return!0}let t=ao(e,a,i);if(t===-1)return!1;for(a=t+1;a<n&&Q(e.charCodeAt(a),i);)a++}return!1},Q=(e,t)=>t===`/`?e===47:t===`\\`?e===92:e===47||e===92,ao=(e,t,n)=>{if(n!==`both`)return e.indexOf(n,t);let r=e.indexOf(`/`,t),i=e.indexOf(`\\`,t);return r===-1?i:i===-1?r:Math.min(r,i)},oo=(e,t,n)=>n===`both`?Math.max(e.lastIndexOf(`/`,t),e.lastIndexOf(`\\`,t)):e.lastIndexOf(n,t),so={};var $=class{options;set;pattern;windowsPathsNoEscape;nonegate;negate;comment;empty;preserveMultipleSlashes;partial;globSet;globParts;nocase;isWindows;platform;windowsNoMagicRoot;maxGlobstarRecursion;#e;#t;#n;#r;#i=[];#a=[];#o=[];#s=/* @__PURE__ */ new Map;#c=!1;#l;#u=/* @__PURE__ */ new WeakMap;constructor(e,t={}){F(e),t||={},this.options=t,this.maxGlobstarRecursion=R(t.maxGlobstarRecursion)??200,this.pattern=e,this.platform=t.platform||H,this.isWindows=this.platform===`win32`,this.windowsPathsNoEscape=!!t.windowsPathsNoEscape||t[ei]===!1,this.windowsPathsNoEscape&&(this.pattern=this.pattern.replace(/\\/g,`/`)),this.preserveMultipleSlashes=!!t.preserveMultipleSlashes,this.negate=!1,this.nonegate=!!t.nonegate,this.comment=!1,this.empty=!1,this.partial=!!t.partial,this.nocase=!!this.options.nocase,this.windowsNoMagicRoot=t.windowsNoMagicRoot===void 0?!!(this.isWindows&&this.nocase):t.windowsNoMagicRoot,this.globSet=[],this.globParts=[],this.set=[],this.#e=!this.preserveMultipleSlashes,this.#n=(t.optimizationLevel??1)>=2;let n=t.normalize;this.#r=n===!0?`NFC`:n||void 0,this.make();let r=this.set.map(e=>this.#f(e));this.#o=this.set.map((e,t)=>this.#e&&e.length-1>r[t]),this.#i=this.set.map((e,t)=>{let n=this.#o[t]?e.length-1:e.length,i=e.slice(r[t]+1,n).filter(e=>typeof e==`string`&&!!e);return[...new Set(i)]}),this.#t=this.#i.some(e=>e.length),this.#a=this.set.map((e,n)=>{let[i,a,o]=e;if(this.#o[n]&&e.length===2&&i===U&&a!==U)return`tail`;if(this.#o[n]&&t.matchBase&&e.length===1&&i!==U&&i!==``)return`base`;if(this.#e&&r[n]===-1){if(e.length===3&&i===U&&o===U&&a!==U&&a!==``&&this.maxGlobstarRecursion>0)return`mid`;if(e.length===2&&a===U&&i!==U&&i!==``)return`head`}})}#d(e){return this.#r?e.normalize(this.#r):e}#f(e){if(!this.isWindows)return-1;if(J(e[0]))return 0;let t=e[0]===``&&e[1]===``&&e[2]===`?`;if(t&&J(e[3]))return 3;let n=io(e);return n===-1?t?2:-1:n+1}hasMagic(){if(this.options.magicalBraces&&this.set.length>1)return!0;for(let e of this.set)for(let t of e)if(typeof t!=`string`)return!0;return!1}make(){let e=this.pattern,t=this.options;if(!t.nocomment&&e.charAt(0)===`#`){this.comment=!0;return}if(!e){this.empty=!0;return}this.parseNegate(),this.globSet=[...new Set(this.#D())];let n=this.globSet.map(e=>this.#k(e));this.globParts=this.preprocess(n),this.#c=!0;let r=this.globParts.map((e,t,n)=>{if(this.isWindows&&this.windowsNoMagicRoot){let t=e[2]===`?`&&Y(e[3])?6:4,n=e[0]===``&&e[1]===``?e.slice(0,t).map((e,t)=>t===2&&e===`?`?e:this.#O(e)):[];if(n.length&&!n.includes(void 0))return[...n.map(e=>this.#d(e)),...e.slice(t).map(e=>this.parse(e))];if(J(e[0]))return[this.#d(e[0]),...e.slice(1).map(e=>this.parse(e))]}return e.map(e=>this.parse(e))});if(this.set=r.filter(e=>e.indexOf(!1)===-1),this.isWindows)for(let e=0;e<this.set.length;e++){let t=this.set[e];t[0]===``&&t[1]===``&&this.globParts[e][2]===`?`&&(J(t[3])||Y(this.globParts[e][3]))&&(Y(this.globParts[e][3])&&(t[3]=`UNC`),t[2]=`?`)}t.noext||this.mergeRows(),this.#c=!1,this.set.forEach((e,t)=>{for(let n=0;n<e.length;n++)e[n]===so&&(e[n]=this.parse(this.globParts[t][n]))})}mergeRows(){let e=!0,t=4*this.set.length;for(;e&&t>0;){if(e=!1,this.set.length<2)return;t-=this.set.length;let{keys:n,rekey:r}=this.#p(),i=Math.max(0,...this.set.map(e=>e.length)),a=this.set.length+1;for(let t=0;t<i;t++){let i=/* @__PURE__ */ new Map;this.set.forEach((e,r)=>{if(!(e[t]instanceof ur||e[t]===so)||!da(this.globParts[r][t]))return;let{pre:o,suf:s}=n[r],c=o[t]*a+s[t+1],l=i.get(c);l?l.push(r):i.set(c,[r])});let o=/* @__PURE__ */ new Set;for(let e of i.values()){if(e.length<2)continue;let[n,...i]=e,a=`@(${e.map(e=>this.globParts[e][t]).join(`|`)})`;if(!(a.length>65536||la(a)>256)){this.globParts[n][t]=a,this.set[n][t]=this.parse(a),r(n,t);for(let e of i)o.add(e)}}if(o.size){if(e=!0,this.set=this.set.filter((e,t)=>!o.has(t)),this.globParts=this.globParts.filter((e,t)=>!o.has(t)),this.set.length<2)return;n=n.filter((e,t)=>!o.has(t))}}}}#p(){let e=/* @__PURE__ */ new Map,t=t=>{let n=e.get(t);return n===void 0&&e.set(t,n=e.size),n},n=this.globParts.map(e=>e.map(t)),r=e.size+this.globParts.length,i=Math.max(0,...n.map(e=>e.length)),a=n.map(e=>({pre:[0],suf:Array(e.length+1).fill(0)})),o=[];for(let e=0;e<i;e++){let t=/* @__PURE__ */ new Map;o.push(t),n.forEach((n,i)=>{if(e>=n.length)return;let{pre:o}=a[i],s=o[e]*r+n[e],c=t.get(s);c===void 0&&t.set(s,c=t.size+1),o.push(c)})}for(let e=i-1;e>=0;e--){let t=/* @__PURE__ */ new Map;n.forEach((n,i)=>{if(e>=n.length)return;let{suf:o}=a[i],s=o[e+1]*r+n[e],c=t.get(s);c===void 0&&t.set(s,c=t.size+1),o[e]=c})}return{keys:a,rekey:(e,n)=>{let i=this.globParts[e],{pre:s}=a[e];for(let e=n;e<i.length;e++){let n=o[e],a=s[e]*r+t(i[e]),c=n.get(a);c===void 0&&n.set(a,c=n.size+1),s[e+1]=c}}}}preprocess(e){if(this.pattern.includes(`\\.`))for(let t of e)for(let e=0;e<t.length;e++)ro.test(t[e])&&(t[e]=t[e].replaceAll(`\\`,``));if(this.options.noglobstar)for(let t of e)for(let e=0;e<t.length;e++)t[e]===`**`&&(t[e]=`*`);let{optimizationLevel:t=1}=this.options;return t>=2?(e=this.firstPhasePreProcess(e),e=this.secondPhasePreProcess(e)):e=t>=1?this.levelOneOptimize(e):this.adjascentGlobstarOptimize(e),e}adjascentGlobstarOptimize(e){return e.map(e=>{let t=-1;for(;(t=e.indexOf(`**`,t+1))!==-1;){let n=t;for(;e[n+1]===`**`;)n++;n!==t&&e.splice(t,n-t)}return e})}levelOneOptimize(e){return e.map(e=>{let t=e.length>1&&e[0]===``,n=this.#f(e)+1;return(e=e.reduce((e,t)=>{let r=e[e.length-1];return t===`**`&&r===`**`?e:t===`..`&&e.length>n&&r&&r!==`..`&&r!==`.`&&r!==`**`?(e.pop(),e):(e.push(t),e)},[])).length===0?[``]:t&&e.length===1&&e[0]===``?[``,``]:e})}#m(e){let t=!this.isWindows||!e.includes(`\\`)?`/`:e.includes(`/`)?`both`:`\\`,n=this.#e?0:-1,r=``,i=0,a,o=0,s=!!this.options.dot;e:for(let c=0;c<this.set.length;c++){let l=this.set[c],u=l[l.length-1],d=n!==-1&&this.#o[c]&&u!==U;if(d&&n===0){let s=oo(e,e.length,t);if(i=s+1,(r=e.slice(i))===``&&s>=0){let n=s;for(;n>0&&Q(e.charCodeAt(n-1),t);)n--;o=n===0?0:oo(e,n-1,t)+1,a=e.slice(o,n)}let c=this.#n&&(K(r)||r===``&&a!==void 0&&K(a));n=c?-1:1,d=!c}let f=-1;if(d&&typeof u==`string`&&(f=no(u,r,i,a,o))===-1)continue;if(this.#t){for(let t of this.#i[c])if(!e.includes(t))continue e}if(d&&typeof u==`object`&&(f=no(u,r,i,a,o))===-1)continue;let p=this.#a[c];if(p===`base`&&d)return`yes`;if(p===`tail`&&d){if(this.#n&&Z(e,0,f,!0,t))return`maybe`;if(!Z(e,0,f,s,t))return`yes`}else if(p===`mid`||p===`head`){let n=this.#g(e,l,p===`head`,s,t);if(n!==`no`)return n}else return`maybe`}return`no`}#h(e,t,n){let r=!!this.options.dot,i=e.length;if(n===`head`){if(i<2||!q(t[0],e[0]))return!1;for(let t=1;t<i;t++)if(!X(e[t],r))return!1;return!0}let a=t[1];if(n===`tail`){let t=i-1;if(!q(a,e[t])&&(e[t]!==``||i===1||!q(a,e[--t])))return!1;for(let n=0;n<t;n++)if(!X(e[n],r))return!1;return!0}for(let t=0;t<i;t++){if(q(a,e[t])&&t+1<i){let n=t+1;for(;n<i&&X(e[n],r);)n++;if(n===i)return!0}if(!X(e[t],r))return!1}return!1}#g(e,t,n,r,i){if(this.#n&&Z(e,0,e.length,!0,i))return`maybe`;let a=t[+!n],o=0;for(let t=ao(e,o,i);t!==-1;t=ao(e,o,i)){let s=t+1;for(;s<e.length&&Q(e.charCodeAt(s),i);)s++;if((typeof a==`string`?t-o===a.length&&e.startsWith(a,o):q(a,e.slice(o,t)))&&!Z(e,s,e.length,r,i))return`yes`;if(n||Z(e,o,s,r,i))return`no`;o=s}return`no`}#_(e){let t=eo;return t?.f===e&&t.isWindows===this.isWindows&&t.preserveMultipleSlashes===this.preserveMultipleSlashes&&t.normalize===this.#r?t:void 0}#v(e){let{isWindows:t,preserveMultipleSlashes:n}=this,r=this.#k(t?e.split(`\\`).join(`/`):e),i=this.#r;return i&&(r=r.map(e=>e.normalize(i))),eo={f:e,isWindows:t,preserveMultipleSlashes:n,normalize:i,parts:r}}#y(e,t){return this.isWindows&&t===2&&e[t]===`.`&&e[0]===``&&e[1]===``}#b(e){let t=[...e],n=!1;do{if(n=!1,!this.preserveMultipleSlashes){for(let e=1;e<t.length-1;e++){let r=t[e];e===1&&r===``&&t[0]===``||this.#y(t,e)||(r===`.`||r===``)&&(n=!0,t.splice(e,1),e--)}t[0]===`.`&&t.length===2&&(t[1]===`.`||t[1]===``)&&(n=!0,t.pop())}let e=this.#f(t)+1,r=e;for(;(r=t.indexOf(`..`,r+1))!==-1;){let i=t[r-1];i&&i!==`.`&&i!==`..`&&(n=!0,t.splice(r-1,2),r=Math.max(r-2,e))}}while(n);return t.length===0?[``]:e.length>1&&e[0]===``&&t.length===1&&t[0]===``?[``,``]:t}firstPhasePreProcess(e){let t=R(this.options.braceExpandMax)??L,n=0,r=!1;do{r=!1;for(let i of e){let a=i.length>1&&i[0]===``,o=-1;for(;(o=i.indexOf(`**`,o+1))!==-1;){let a=o;for(;i[a+1]===`**`;)a++;a>o&&i.splice(o+1,a-o);let s=i[o+1],c=i[o+2],l=i[o+3];if(s!==`..`||!c||c===`.`||c===`..`||!l||l===`.`||l===`..`)continue;let u=i.length-1;if(e.length>=t||n+u>1e6)throw RangeError(`optimizationLevel 2: too many patterns from '**/..'`);r=!0,i.splice(o,1);let d=i.slice(0);d[o]=`**`,n+=u,e.push(d),o--}if(!this.preserveMultipleSlashes){for(let e=1;e<i.length-1;e++){let t=i[e];e===1&&t===``&&i[0]===``||this.#y(i,e)||(t===`.`||t===``)&&(r=!0,i.splice(e,1),e--)}i[0]===`.`&&i.length===2&&(i[1]===`.`||i[1]===``)&&(r=!0,i.pop())}let s=this.#f(i)+1,c=s;for(;(c=i.indexOf(`..`,c+1))!==-1;){let e=i[c-1];if(e&&e!==`.`&&e!==`..`&&e!==`**`){r=!0;let e=c===1&&i[c+1]===`**`?[`.`]:[];i.splice(c-1,2,...e),i.length===0&&i.push(``),c=Math.max(c-2,s)}}a&&i.length===1&&i[0]===``&&i.push(``)}}while(r);return e}secondPhasePreProcess(e){let t=/* @__PURE__ */ new Set,n=e.filter(e=>{let n=e.join(`/`);return!t.has(n)&&(t.add(n),!0)}),r=/* @__PURE__ */ new Map;for(let e of n){let t=[];for(let n=0;n<e.length;n++)e[n]===`*`&&t.push(n);t.length&&r.set(t.join(`,`),t)}return!r.size||n.length*r.size>1e5?n:n.filter(e=>{for(let n of r.values()){if(n[n.length-1]>=e.length)continue;let r=[...e],i=!0,a=!1;for(let t of n){let n=e[t];if(n!==`*`){if(!this.#x(n)){i=!1;break}r[t]=`*`,a=!0}}if(i&&a&&t.has(r.join(`/`)))return!1}return!0})}#x(e){if(!e||e===`**`)return!1;if(!this.#r&&!e.includes(`.`))return!0;if(this.#r||/[\\[(]/.test(e)){let t=ca(e,!!this.options.noext);if(t===void 0)return!1;e=this.#d(t)}return X(e,!!this.options.dot)}parseNegate(){if(this.nonegate)return;let e=this.pattern,t=!1,n=0;for(let r=0;r<e.length&&e.charAt(r)===`!`;r++)t=!t,n++;n&&(this.pattern=e.slice(n)),this.negate=t}#S(e,t,n,r){let i=0,a=0,o=this.isWindows?io(t):-1,s=o===-1?-1:io(n);if(s!==-1){let e=n[s],r=n[s+1];typeof e!=`string`||typeof r!=`string`?(i=o,a=s):t[o].toLowerCase()===e.toLowerCase()&&t[o+1].toLowerCase()===r.toLowerCase()&&(i=o+2,a=s+2)}else if(this.isWindows){let t=typeof e[0]==`string`&&/^[a-z]:$/i.test(e[0]),r=!t&&e[0]===``&&e[1]===``&&e[2]===`?`&&/^[a-z]:$/i.test(e[3]),o=typeof n[0]==`string`&&/^[a-z]:$/i.test(n[0]),s=!o&&n[0]===``&&n[1]===``&&n[2]===`?`&&typeof n[3]==`string`&&/^[a-z]:$/i.test(n[3]),c=r?3:t?0:void 0,l=s?3:o?0:void 0;if(typeof c==`number`&&typeof l==`number`){let[t,r]=[e[c],n[l]];t.toLowerCase()===r.toLowerCase()&&(a=l+1,i=c+1)}}return e=t,n.includes(U)?this.#C(e,n,r,i,a):this.#E(e,n,r,i,a)}#C(e,t,n,r,i){let{head:a,body:o,tail:s,segments:c}=this.#w(t,n,i);if(a.length){let t=r+a.length;if(!this.#E(e,a,n,r,0,t))return!1;r+=a.length,i+=a.length}let l=0;if(s.length){if(s.length+r>e.length)return!1;let t=e.length-s.length;if(this.#E(e,s,n,t,0))l=s.length;else{if(e[e.length-1]!==``||r+s.length===e.length||(t--,!this.#E(e,s,n,t,0)))return!1;l=s.length+1}}if(!o.length){let t=!!l;for(let n=r;n<e.length-l;n++){let r=String(e[n]);if(t=!0,r===`.`||r===`..`||!this.options.dot&&r.startsWith(`.`))return!1}return n||t}return!!this.#T(e,c,e.length-l,r,0,n,0,!!l,Array(c.length).fill(-1))}#w(e,t,n){let r=this.#u.get(e);r||(r=[],this.#u.set(e,r));let i=n*2+ +!!t,a=r[i];if(a)return a;let o=e.indexOf(U,n),s=e.lastIndexOf(U),c=e.slice(n,o),l=e.slice(o+1,t?void 0:s),u=t?[]:e.slice(s+1),d=[[[],0]],f=d[0],p=0,m=[0];for(let e of l)e===U?(m.push(p),f=[[],0],d.push(f)):(f[0].push(e),p++);d.forEach((e,t)=>{e[1]=p-m[t]});let h={head:c,body:l,tail:u,segments:d};return r[i]=h,h}#T(e,t,n,r,i,a,o,s,c){let l=t[i];if(!l){if(a)return r>=n||r===n-1&&e[r]===``;for(let t=r;t<n;t++){s=!0;let n=e[t];if(n===`.`||n===`..`||!this.options.dot&&n.startsWith(`.`))return!1}return s}let[u,d]=l,f=a?n:n-d;for(;r<=f;){if(r<=c[i])return!1;if(c[i]=r,this.#E(e,u,a,r,0,r+u.length)&&o<this.maxGlobstarRecursion){let l=this.#T(e,t,n,r+u.length,i+1,a,o+1,s,c);if(l!==!1)return l}if(r===f)break;let l=e[r];if(l===`.`||l===`..`||!this.options.dot&&l.startsWith(`.`))return!1;r++}return a||null}#E(e,t,n,r,i,a=e.length){let o,s,c,l;for(o=r,s=i,l=Math.min(a,e.length),c=t.length;o<l&&s<c;o++,s++){let r=t[s],i=e[o];if(r===!1||r===U)return!1;if(!q(r,i))return n&&i===``&&o>0&&o===e.length-1}if(o===l&&s===c)return!0;if(o===l)return n;if(s===c)return o===l-1&&e[o]===``;throw Error(`wtf?`)}braceExpand(){return G(this.pattern,this.options)}#D(){let{pattern:e}=this;if(this.options.nobrace)return this.braceExpand();let t=57344;for(;e.includes(String.fromCharCode(t));)if(++t>63743)return this.braceExpand();let n=String.fromCharCode(t),r=!1,i=e.replace(ia,(e,t,i)=>{let a=Number(t),o=Number(i);return!Number.isSafeInteger(a)||!Number.isSafeInteger(o)||Math.abs(a-o)+1<100?e:(r=!0,`${n}${t}..${i}${n}`)});if(!r)return this.braceExpand();let a=G(i,this.options);for(let e of a)for(let t of e.split(`/`)){let e=t.indexOf(`[`);if(e!==-1&&e<t.lastIndexOf(n)||!this.options.noext&&aa(t,n))return this.braceExpand()}return this.#l=n,a}#O(e){let t=this.#l;return t&&e.includes(t)?void 0:ca(e,!!this.options.noext)}parse(e){F(e);let t=this.options;if(e===`**`)return U;if(e===``)return``;let{nocase:n,nocaseMagicOnly:r,noext:i=!1,dot:a,normalize:o}=t,s=this.#O(e);if(s!==void 0){let e=this.#d(s);if(!n||r||e.toUpperCase()===e.toLowerCase())return e}if(this.#c)return so;let c=this.#s.get(e);return c||(i||ua(e),c=new ur(e,{nocase:n,noext:i,dot:a,normalize:o,...this.#l&&{rangeMark:this.#l}}),this.#s.set(e,c)),c}#k(e){return this.preserveMultipleSlashes?e.split(`/`):this.isWindows&&/^\/\/[^/]+/.test(e)?[``,...e.split(/\/+/)]:e.split(/\/+/)}match(e,t=this.partial){if(this.comment)return!1;if(this.empty)return e===``;if(e===`/`&&t)return!0;let n=this.options,r=this.#_(e);if(!r){if(!t&&!this.#r&&(this.#e||this.#t)&&to!==e){to=e;let t=this.#m(e);if(t===`no`)return!n.flipNegate&&this.negate;if(t===`yes`)return n.flipNegate?!0:!this.negate}r=this.#v(e)}let i=r.parts,a=this.#n?r.resolved??=this.#b(i):i,o=this.set,s=i[i.length-1];if(!s)for(let e=i.length-2;!s&&e>=0;e--)s=i[e];let c=t&&n.matchBase&&(!this.negate||n.flipNegate);for(let e=0;e<o.length;e++){let r=o[e],l=t?void 0:this.#a[e],u=c&&r.length===1&&r[0]!==``;if(!t&&r.length===1&&r[0]===``?a.length===1&&a[0]===``:u||(l===`base`?q(r[0],s):l?this.#h(a,r,l):n.matchBase&&r.length===1?this.#S([s],[s],r,t):this.#S(i,a,r,t)))return n.flipNegate?!0:!this.negate}return!n.flipNegate&&this.negate}static defaults(e){return z.defaults(e).Minimatch}};z.Minimatch=$,z.escape=dr,z.unescape=I;
 //# sourceMappingURL=index.min.js.map
 ;// ./lib/operations/utility.js
 
@@ -33069,7 +33069,7 @@ function match(list, patterns, patternRoot, options) {
             // be escaped on Windows, this limitation is consistent with current limitations of minimatch (3.0.3).
             core_debug('expanding braces');
             let convertedPattern = process.platform == 'win32' ? pattern.replace(/\\/g, '/') : pattern;
-            expanded = K(convertedPattern);
+            expanded = G(convertedPattern);
         }
         // set nobrace
         options.nobrace = true;
@@ -33094,7 +33094,7 @@ function match(list, patterns, patternRoot, options) {
             if (isIncludePattern) {
                 // apply the pattern
                 core_debug('applying include pattern against original list');
-                let matchResults = ia(list, pattern, options);
+                let matchResults = oa(list, pattern, options);
                 core_debug(matchResults.length + ' matches');
                 // union the results
                 for (let matchResult of matchResults) {
@@ -33104,7 +33104,7 @@ function match(list, patterns, patternRoot, options) {
             else {
                 // apply the pattern
                 core_debug('applying exclude pattern against original list');
-                let matchResults = ia(list, pattern, options);
+                let matchResults = oa(list, pattern, options);
                 core_debug(matchResults.length + ' matches');
                 // substract the results
                 for (let matchResult of matchResults) {
@@ -33186,7 +33186,7 @@ function exist(path) {
 }
 //# sourceMappingURL=utility.js.map
 ;// ./node_modules/js-yaml/dist/js-yaml.mjs
-/*! js-yaml 5.5.0 https://github.com/nodeca/js-yaml @license MIT */
+/*! js-yaml 5.6.2 https://github.com/nodeca/js-yaml @license MIT */
 //#region src/tag.ts
 /**
 * Returned by a scalar resolver when the source does not match its tag.
@@ -33207,6 +33207,7 @@ function defineScalarTag(tagName, options) {
 		matchByTagPrefix: options.matchByTagPrefix ?? false,
 		implicitFirstChars: options.implicitFirstChars ?? null,
 		resolve: options.resolve,
+		checkPattern: options.checkPattern ?? ((source) => options.resolve(source, false, tagName) !== NOT_RESOLVED),
 		identify: options.identify,
 		represent: options.represent ?? ((data) => String(data)),
 		representTagName: options.representTagName ?? (() => tagName)
@@ -33439,10 +33440,13 @@ function parseYamlInteger$2(source) {
 	if (value.startsWith("0x")) return sign * parseInt(value.slice(2), 16);
 	return sign * parseInt(value, 10);
 }
+function checkYamlInteger$2(source) {
+	return YAML_INTEGER_IMPLICIT_PATTERN$1.test(source);
+}
 function resolveYamlInteger$2(source, isExplicit) {
 	if (isExplicit) {
 		if (!YAML_INTEGER_EXPLICIT_PATTERN$1.test(source)) return NOT_RESOLVED;
-	} else if (!YAML_INTEGER_IMPLICIT_PATTERN$1.test(source)) return NOT_RESOLVED;
+	} else if (!checkYamlInteger$2(source)) return NOT_RESOLVED;
 	const result = parseYamlInteger$2(source);
 	return Number.isFinite(result) ? result : NOT_RESOLVED;
 }
@@ -33455,6 +33459,7 @@ var intCoreTag = defineScalarTag("tag:yaml.org,2002:int", {
 		..."0123456789"
 	],
 	resolve: resolveYamlInteger$2,
+	checkPattern: checkYamlInteger$2,
 	identify: (object) => Number.isInteger(object) && !Object.is(object, -0) && object.toString(10).indexOf("e") < 0,
 	represent: (object) => object.toString(10)
 });
@@ -33474,10 +33479,13 @@ function parseYamlInteger$1(source) {
 	if (value.startsWith("0x")) return sign * parseInt(value.slice(2), 16);
 	return sign * parseInt(value, 10);
 }
+function checkYamlInteger$1(source) {
+	return YAML_INTEGER_IMPLICIT_PATTERN.test(source);
+}
 function resolveYamlInteger$1(source, isExplicit) {
 	if (isExplicit) {
 		if (!YAML_INTEGER_EXPLICIT_PATTERN.test(source)) return NOT_RESOLVED;
-	} else if (!YAML_INTEGER_IMPLICIT_PATTERN.test(source)) return NOT_RESOLVED;
+	} else if (!checkYamlInteger$1(source)) return NOT_RESOLVED;
 	const result = parseYamlInteger$1(source);
 	return Number.isFinite(result) ? result : NOT_RESOLVED;
 }
@@ -33486,6 +33494,7 @@ var intJsonTag = defineScalarTag("tag:yaml.org,2002:int", {
 	implicit: true,
 	implicitFirstChars: ["-", ..."0123456789"],
 	resolve: resolveYamlInteger$1,
+	checkPattern: checkYamlInteger$1,
 	identify: (object) => Number.isInteger(object) && !Object.is(object, -0) && object.toString(10).indexOf("e") < 0,
 	represent: (object) => object.toString(10)
 });
@@ -33509,8 +33518,11 @@ function parseYamlInteger(source) {
 	if (value !== "0" && value[0] === "0") return sign * parseInt(value, 8);
 	return sign * parseInt(value, 10);
 }
+function checkYamlInteger(source) {
+	return YAML_INTEGER_PATTERN.test(source);
+}
 function resolveYamlInteger(source) {
-	if (!YAML_INTEGER_PATTERN.test(source)) return NOT_RESOLVED;
+	if (!checkYamlInteger(source)) return NOT_RESOLVED;
 	const result = parseYamlInteger(source);
 	return Number.isFinite(result) ? result : NOT_RESOLVED;
 }
@@ -33523,6 +33535,7 @@ var intYaml11Tag = defineScalarTag("tag:yaml.org,2002:int", {
 		..."0123456789"
 	],
 	resolve: resolveYamlInteger,
+	checkPattern: checkYamlInteger,
 	identify: (object) => Number.isInteger(object) && !Object.is(object, -0) && object.toString(10).indexOf("e") < 0,
 	represent: (object) => object.toString(10)
 });
@@ -33530,8 +33543,11 @@ var intYaml11Tag = defineScalarTag("tag:yaml.org,2002:int", {
 //#region src/tag/scalar/float_core.ts
 var YAML_FLOAT_PATTERN$1 = /* @__PURE__ */ new RegExp("^(?:[-+]?[0-9]+(?:\\.[0-9]*)?(?:[eE][-+]?[0-9]+)?|[-+]?\\.[0-9]+(?:[eE][-+]?[0-9]+)?|[-+]?\\.(?:inf|Inf|INF)|\\.(?:nan|NaN|NAN))$");
 var YAML_FLOAT_SPECIAL_PATTERN$1 = /* @__PURE__ */ new RegExp("^(?:[-+]?\\.(?:inf|Inf|INF)|\\.(?:nan|NaN|NAN))$");
+function checkYamlFloat$2(source) {
+	return YAML_FLOAT_PATTERN$1.test(source);
+}
 function resolveYamlFloat$2(source) {
-	if (!YAML_FLOAT_PATTERN$1.test(source)) return NOT_RESOLVED;
+	if (!checkYamlFloat$2(source)) return NOT_RESOLVED;
 	let value = source.toLowerCase();
 	const sign = value[0] === "-" ? -1 : 1;
 	if ("+-".includes(value[0])) value = value.slice(1);
@@ -33559,6 +33575,7 @@ var floatCoreTag = defineScalarTag("tag:yaml.org,2002:float", {
 		..."0123456789"
 	],
 	resolve: resolveYamlFloat$2,
+	checkPattern: checkYamlFloat$2,
 	identify: (object) => typeof object === "number" && (!Number.isInteger(object) || Object.is(object, -0) || object.toString(10).indexOf("e") >= 0),
 	represent: representYamlFloat$2
 });
@@ -33566,6 +33583,9 @@ var floatCoreTag = defineScalarTag("tag:yaml.org,2002:float", {
 //#region src/tag/scalar/float_json.ts
 var YAML_FLOAT_IMPLICIT_PATTERN = /* @__PURE__ */ new RegExp("^-?(?:0|[1-9][0-9]*)(?:\\.[0-9]*)?(?:[eE][-+]?[0-9]+)?$");
 var YAML_FLOAT_EXPLICIT_PATTERN = /* @__PURE__ */ new RegExp("^(?:[-+]?[0-9]+(?:\\.[0-9]*)?(?:[eE][-+]?[0-9]+)?|[-+]?\\.[0-9]+(?:[eE][-+]?[0-9]+)?|[-+]?\\.(?:inf|Inf|INF)|\\.(?:nan|NaN|NAN))$");
+function checkYamlFloat$1(source) {
+	return YAML_FLOAT_IMPLICIT_PATTERN.test(source);
+}
 function resolveYamlFloat$1(source, isExplicit) {
 	if (isExplicit) {
 		if (!YAML_FLOAT_EXPLICIT_PATTERN.test(source)) return NOT_RESOLVED;
@@ -33577,7 +33597,7 @@ function resolveYamlFloat$1(source, isExplicit) {
 		const result = sign * parseFloat(value);
 		return Number.isFinite(result) ? result : NOT_RESOLVED;
 	}
-	if (!YAML_FLOAT_IMPLICIT_PATTERN.test(source)) return NOT_RESOLVED;
+	if (!checkYamlFloat$1(source)) return NOT_RESOLVED;
 	const result = Number(source);
 	if (Number.isFinite(result)) return result;
 	return NOT_RESOLVED;
@@ -33595,6 +33615,7 @@ var floatJsonTag = defineScalarTag("tag:yaml.org,2002:float", {
 	implicit: true,
 	implicitFirstChars: ["-", ..."0123456789"],
 	resolve: resolveYamlFloat$1,
+	checkPattern: checkYamlFloat$1,
 	identify: (object) => typeof object === "number" && (!Number.isInteger(object) || Object.is(object, -0) || object.toString(10).indexOf("e") >= 0),
 	represent: representYamlFloat$1
 });
@@ -33602,8 +33623,11 @@ var floatJsonTag = defineScalarTag("tag:yaml.org,2002:float", {
 //#region src/tag/scalar/float_yaml11.ts
 var YAML_FLOAT_PATTERN = /* @__PURE__ */ new RegExp("^(?:[-+]?(?:(?:[0-9][0-9_]*)?\\.[0-9_]*)(?:[eE][-+][0-9]+)?|[-+]?[0-9][0-9_]*(?::[0-5]?[0-9])+\\.[0-9_]*|[-+]?\\.(?:inf|Inf|INF)|\\.(?:nan|NaN|NAN))$");
 var YAML_FLOAT_SPECIAL_PATTERN = /* @__PURE__ */ new RegExp("^(?:[-+]?\\.(?:inf|Inf|INF)|\\.(?:nan|NaN|NAN))$");
+function checkYamlFloat(source) {
+	return YAML_FLOAT_PATTERN.test(source);
+}
 function resolveYamlFloat(source) {
-	if (!YAML_FLOAT_PATTERN.test(source)) return NOT_RESOLVED;
+	if (!checkYamlFloat(source)) return NOT_RESOLVED;
 	let value = source.toLowerCase().replace(/_/g, "");
 	const sign = value[0] === "-" ? -1 : 1;
 	if ("+-".includes(value[0])) value = value.slice(1);
@@ -33635,6 +33659,7 @@ var floatYaml11Tag = defineScalarTag("tag:yaml.org,2002:float", {
 		..."0123456789"
 	],
 	resolve: resolveYamlFloat,
+	checkPattern: checkYamlFloat,
 	identify: (object) => typeof object === "number" && (!Number.isInteger(object) || Object.is(object, -0) || object.toString(10).indexOf("e") >= 0),
 	represent: representYamlFloat
 });
@@ -33690,6 +33715,9 @@ function makeUtcDate(year, month, day, hour = 0, minute = 0, second = 0, fractio
 	date.setUTCFullYear(year, month, day);
 	return date;
 }
+function checkYamlTimestamp(source) {
+	return YAML_DATE_REGEXP.test(source) || YAML_TIMESTAMP_REGEXP.test(source);
+}
 function resolveYamlTimestamp(source) {
 	let match = YAML_DATE_REGEXP.exec(source);
 	if (match === null) match = YAML_TIMESTAMP_REGEXP.exec(source);
@@ -33732,7 +33760,12 @@ var timestampTag = defineScalarTag("tag:yaml.org,2002:timestamp", {
 	implicit: true,
 	implicitFirstChars: [..."0123456789"],
 	resolve: resolveYamlTimestamp,
-	identify: (object) => object instanceof Date,
+	checkPattern: checkYamlTimestamp,
+	identify: (object) => {
+		if (!(object instanceof Date)) return false;
+		const year = object.getUTCFullYear();
+		return year >= 0 && year <= 9999;
+	},
 	represent: (object) => object.toISOString()
 });
 //#endregion
@@ -34067,6 +34100,12 @@ var Schema = class Schema {
 			tag
 		};
 	}
+	/** @internal */
+	checkImplicitScalarTag(source) {
+		const candidates = this.implicitScalarByFirstChar.get(source.charAt(0)) ?? this.implicitScalarAnyFirstChar;
+		for (const tag of candidates) if (tag.checkPattern(source)) return tag;
+		return this.defaultScalarTag;
+	}
 	/**
 	* Creates a new schema with the specified tags added. If a tag already
 	* exists, it is replaced by the specified tag.
@@ -34157,24 +34196,18 @@ var YAML11_SCHEMA = new Schema([
 * variants from YAML 1.1 and YAML 1.2 so strings matching any of them are
 * quoted. This makes the generated YAML more compatible with other parsers.
 *
-* The schema is based on YAML 1.1, but extends `!!int` and `!!float` to accept
-* both YAML 1.1 and Core Schema forms, since Core Schema supports some forms
-* that YAML 1.1 does not.
+* The schema is based on YAML 1.1, but extends `!!int` and `!!float` patterns
+* with Core Schema forms, since Core Schema supports some forms that YAML 1.1
+* does not.
 *
 * @category Schemas
 */
 var DUMP_SCHEMA = YAML11_SCHEMA.withTags({
 	...intYaml11Tag,
-	resolve: (source, isExplicit, tagName) => {
-		const result = intYaml11Tag.resolve(source, isExplicit, tagName);
-		return result === NOT_RESOLVED ? intCoreTag.resolve(source, isExplicit, tagName) : result;
-	}
+	checkPattern: (source) => intYaml11Tag.checkPattern(source) || intCoreTag.checkPattern(source)
 }, {
 	...floatYaml11Tag,
-	resolve: (source, isExplicit, tagName) => {
-		const result = floatYaml11Tag.resolve(source, isExplicit, tagName);
-		return result === NOT_RESOLVED ? floatCoreTag.resolve(source, isExplicit, tagName) : result;
-	}
+	checkPattern: (source) => floatYaml11Tag.checkPattern(source) || floatCoreTag.checkPattern(source)
 });
 //#endregion
 //#region src/tag/mapping/real_map.ts
@@ -34226,22 +34259,42 @@ var realMapTag = defineMappingTag("tag:yaml.org,2002:map", {
 });
 //#endregion
 //#region src/tag/mapping/legacy_map.ts
+var MAX_SEQ_KEY_ITEMS = 20;
+var MAX_SEQ_KEY_LENGTH = 256;
 function normalizeKey(key) {
 	if (Array.isArray(key)) {
-		const array = Array.prototype.slice.call(key);
-		for (let index = 0; index < array.length; index++) {
-			if (Array.isArray(array[index])) return null;
-			if (typeof array[index] === "object" && Object.prototype.toString.call(array[index]) === "[object Object]") array[index] = "[object Object]";
+		let result = "";
+		for (let index = 0; index < key.length; index++) {
+			if (index === MAX_SEQ_KEY_ITEMS || result.length === MAX_SEQ_KEY_LENGTH) return result + "...";
+			let item = key[index];
+			if (Array.isArray(item)) return null;
+			if (index > 0) result += ",";
+			const remaining = MAX_SEQ_KEY_LENGTH - result.length;
+			if (item === null || item === void 0) item = "";
+			else if (typeof item === "object") {
+				const cls = Object.prototype.toString.call(item);
+				if (cls === "[object Object]") item = "[object Object]";
+				else if (cls === "[object Uint8Array]") item = "[Binary]";
+			}
+			const part = String(item);
+			if (part.length > remaining) return result + part.slice(0, remaining) + "...";
+			result += part;
 		}
-		return String(array);
+		return result;
 	}
-	if (typeof key === "object" && Object.prototype.toString.call(key) === "[object Object]") return "[object Object]";
+	if (typeof key === "object" && key !== null) {
+		const cls = Object.prototype.toString.call(key);
+		if (cls === "[object Object]") return "[object Object]";
+		if (cls === "[object Uint8Array]") return null;
+	}
 	return String(key);
 }
 /**
-* This implementation exists solely to reproduce v4 behavior exactly. Its use
-* is strongly discouraged. If complex or non-string keys are needed, use
-* {@link realMapTag} instead.
+* This implementation preserves v4-style key coercion, but truncates sequence
+* keys after 20 elements or 256 characters, appending `...` when truncated.
+* Binary keys are rejected; binary elements of sequence keys become `[Binary]`.
+* Its use is strongly discouraged. If complex or non-string keys are needed,
+* use {@link realMapTag} instead.
 *
 * @category Tags
 */
@@ -34255,7 +34308,7 @@ var legacyMapTag = defineMappingTag("tag:yaml.org,2002:map", {
 	},
 	addPair: (container, key, value) => {
 		const normalizedKey = normalizeKey(key);
-		if (normalizedKey === null) return "nested arrays are not supported inside keys";
+		if (normalizedKey === null) return Array.isArray(key) ? "nested arrays are not supported inside keys" : "binary keys are not supported";
 		if (normalizedKey === "__proto__") Object.defineProperty(container, normalizedKey, {
 			value,
 			enumerable: true,
@@ -34556,8 +34609,11 @@ function getDoubleQuotedValue(input, start, end) {
 			result += input.slice(captureStart, position);
 			position++;
 			const escaped = input.charCodeAt(position);
-			if (escaped === 10 || escaped === 13) position = skipFoldedBreaks(input, position, end).position;
-			else if (escaped < 256 && simpleEscapeCheck[escaped]) {
+			if (escaped === 10 || escaped === 13) {
+				const fold = skipFoldedBreaks(input, position, end);
+				result += "\n".repeat(fold.breaks - 1);
+				position = fold.position;
+			} else if (escaped < 256 && simpleEscapeCheck[escaped]) {
 				result += simpleEscapeMap[escaped];
 				position++;
 			} else {
@@ -35297,15 +35353,23 @@ function readDoubleQuotedScalar(state, nodeIndent, props) {
 		}
 		if (ch === 92) {
 			simple = false;
+			const escapeStart = state.position;
 			const escaped = state.input.charCodeAt(++state.position);
 			if (isEol(escaped)) readFlowScalarBreak(state, nodeIndent);
 			else if (isSimpleEscape(escaped)) state.position++;
 			else {
 				let hexLength = escapedHexLen(escaped);
+				let codePoint = 0;
 				if (hexLength === 0) throwError(state, "unknown escape sequence");
 				while (hexLength-- > 0) {
 					state.position++;
-					if (fromHexCode(state.input.charCodeAt(state.position)) < 0) throwError(state, "expected hexadecimal character");
+					const digit = fromHexCode(state.input.charCodeAt(state.position));
+					if (digit < 0) throwError(state, "expected hexadecimal character");
+					codePoint = codePoint * 16 + digit;
+				}
+				if (codePoint > 1114111) {
+					state.position = escapeStart;
+					throwError(state, "expected a valid Unicode code point");
 				}
 				state.position++;
 			}
@@ -35648,9 +35712,9 @@ function parseNode(state, parentIndent, nodeContext, allowToSeek, allowCompact, 
 	}
 	if (indentStatus === 1) while (true) {
 		const ch = state.input.charCodeAt(state.position);
-		const propertyState = snapshotState(state);
-		if (atNewLine && indentStatus !== 1 && (ch === 33 || ch === 38)) break;
-		if (atNewLine && allowBlockStyles && (props.tagStart !== NO_RANGE$1 || props.anchorStart !== NO_RANGE$1) && (ch === 33 || ch === 38)) {
+		if (ch !== 33 && ch !== 38) break;
+		if (atNewLine && indentStatus !== 1) break;
+		if (atNewLine && allowBlockStyles && (props.tagStart !== NO_RANGE$1 || props.anchorStart !== NO_RANGE$1)) {
 			const fallbackState = snapshotState(state);
 			const flowIndent = parentIndent + 1;
 			if (readBlockMapping(state, state.position - state.lineStart, flowIndent, props) && state.events[fallbackState.eventsLength]?.type === EVENT_ID.MAPPING) {
@@ -35660,6 +35724,7 @@ function parseNode(state, parentIndent, nodeContext, allowToSeek, allowCompact, 
 			restoreState(state, fallbackState);
 		}
 		if (atNewLine && (ch === 33 && props.tagStart !== NO_RANGE$1 || ch === 38 && props.anchorStart !== NO_RANGE$1)) break;
+		const propertyState = snapshotState(state);
 		if (!readTagProperty(state, props, nodeContext === CONTEXT_FLOW_IN) && !readAnchorProperty(state, props)) break;
 		if (propertyStart === null) propertyStart = propertyState;
 		if (skipSeparationSpace(state, true)) {
@@ -35759,8 +35824,10 @@ function readDocument(state) {
 	} else if (hasDirectives) throwError(state, "directives end mark is expected");
 	const documentEventIndex = state.events.length;
 	if (!explicitStart && state.position === state.lineStart && state.input.charCodeAt(state.position) === 46 && testDocumentSeparator(state)) {
+		const markerLine = state.line;
 		state.position += 3;
 		skipSeparationSpace(state, true);
+		if (state.line === markerLine && state.position < state.length) throwError(state, "end of the stream or a document separator is expected");
 		return;
 	}
 	addDocumentEvent(state, explicitStart, false);
@@ -35786,12 +35853,13 @@ function readDocument(state) {
 * @category Events
 */
 function parseEvents(input, options) {
-	const length = input.length;
+	const nullpos = input.indexOf("\0");
+	if (nullpos !== -1) YAMLException.throwAt(input, nullpos, "null byte is not allowed in input", options?.filename);
 	const state = {
 		...DEFAULT_PARSER_OPTIONS,
 		...options,
-		input: `${input}\0`,
-		length,
+		input: [input, "\0"].join(""),
+		length: input.length,
 		position: 0,
 		line: 0,
 		lineStart: 0,
@@ -35802,8 +35870,6 @@ function parseEvents(input, options) {
 		tagHandlers: Object.create(null),
 		events: []
 	};
-	const nullpos = input.indexOf("\0");
-	if (nullpos !== -1) YAMLException.throwAt(input, nullpos, "null byte is not allowed in input", state.filename);
 	while (state.position < state.length) {
 		skipByteOrderMark(state);
 		skipSeparationSpace(state, true);
@@ -36079,6 +36145,7 @@ var DEFAULT_SCALAR_STYLE_RULES = {
 	doubleQuoteWhitespaceOnly,
 	applyForceQuotesOption,
 	tryLongOrMultilineAsBlock,
+	forbidRootBlockScalarWithIndentIndicator,
 	quoteInvalidPlain,
 	fallbackToDoubleQuoted
 };
@@ -36131,6 +36198,11 @@ function tryLongOrMultilineAsBlock(layout) {
 	if (shouldFold) layout.style = SCALAR_STYLE.FOLDED_BLOCK;
 	else if (multiline) layout.style = SCALAR_STYLE.LITERAL_BLOCK;
 }
+function forbidRootBlockScalarWithIndentIndicator(layout) {
+	if (layout.parent !== null) return;
+	if (layout.style !== SCALAR_STYLE.LITERAL_BLOCK && layout.style !== SCALAR_STYLE.FOLDED_BLOCK) return;
+	if (/^\n* /.test(layout.node.value)) layout.style = SCALAR_STYLE.DOUBLE_QUOTED;
+}
 function quoteInvalidPlain(layout) {
 	if (layout.style === SCALAR_STYLE.PLAIN && !hasBit(layout.allowedStylesMask, SCALAR_STYLE.PLAIN)) layout.style = _preferredQuotedStyle(layout);
 }
@@ -36178,6 +36250,7 @@ var C_FORBIDDEN_FIRST_LINE = /^(?:---|\.\.\.)(?=$|[ \t\n\r])/;
 var C_FORBIDDEN_CONTENT = /^(?:---|\.\.\.)(?=$|[ \t\n\r])/m;
 function canUsePlain(layout) {
 	const str = layout.node.value;
+	if (str === "" && !layout.node.tagged && layout.node.tag === layout.presenterOptions.schema.defaultScalarTag.tagName) return false;
 	if (str !== "") {
 		if (!(layout.isKey ? layout.flowOnly ? NS_PLAIN_FLOW_KEY : NS_PLAIN_BLOCK_KEY : layout.flowOnly ? NS_PLAIN_FLOW_IN : NS_PLAIN_FLOW_OUT).test(str)) return false;
 		if (layout.shiftOfFirstLine === 0 && C_FORBIDDEN_FIRST_LINE.test(str)) return false;
@@ -36189,7 +36262,7 @@ function canUsePlain(layout) {
 			}
 		}
 	}
-	const resolvedTag = layout.presenterOptions.schema.resolveImplicitScalarTag(str).tag.tagName;
+	const resolvedTag = layout.presenterOptions.schema.checkImplicitScalarTag(str).tagName;
 	if (!layout.node.tagged && resolvedTag !== layout.node.tag) return false;
 	if (!layout.node.tagged && str === "=" && resolvedTag === layout.presenterOptions.schema.defaultScalarTag.tagName) return false;
 	return true;
@@ -36409,7 +36482,7 @@ function scalarLayout(state, node, parent, level, isKey, flowOnly) {
 		flowOnly,
 		shiftOfParent: level === 0 ? -1 : state.indent * (level - 1),
 		shiftOfContent: state.indent * Math.max(1, level),
-		shiftOfFirstLine: level === 0 ? 0 : state.indent * level,
+		shiftOfFirstLine: isKey && !flowOnly ? state.indent * (level - 1) : level === 0 ? 0 : state.indent * level,
 		presenterOptions: state,
 		allowedStylesMask: 0,
 		style: node.style
@@ -36622,6 +36695,35 @@ function defaultCompareFn(a, b) {
 	if (x > y) return 1;
 	return 0;
 }
+function sortMappingKeys(documents, compareFn) {
+	for (const doc of documents) {
+		const anchors = /* @__PURE__ */ new Map();
+		visit([doc], (node) => {
+			if (node.kind !== "alias" && node.anchor !== void 0) anchors.set(node.anchor, node);
+			if (node.kind !== "mapping") return;
+			node.items.sort((a, b) => compareFn(a.key.kind === "scalar" ? a.key.value : "", b.key.kind === "scalar" ? b.key.value : ""));
+		});
+		if (anchors.size === 0) continue;
+		function placeAnchors(node) {
+			if (node.anchor !== void 0) {
+				const target = anchors.get(node.anchor);
+				if (!target) return {
+					kind: "alias",
+					anchor: node.anchor
+				};
+				anchors.delete(node.anchor);
+				node = target;
+			}
+			if (node.kind === "sequence") for (let i = 0; i < node.items.length; i++) node.items[i] = placeAnchors(node.items[i]);
+			else if (node.kind === "mapping") for (const item of node.items) {
+				item.key = placeAnchors(item.key);
+				item.value = placeAnchors(item.value);
+			}
+			return node;
+		}
+		if (doc.contents) doc.contents = placeAnchors(doc.contents);
+	}
+}
 /**
 * Serializes JS object as a YAML document. By default it can dump every
 * supported YAML type, so it throws an exception if you try to dump regexps or
@@ -36639,18 +36741,12 @@ function dump(input, options = {}) {
 		noRefs: opts.noRefs,
 		skipInvalid: opts.skipInvalid
 	});
+	if (opts.sortKeys) sortMappingKeys(documents, opts.sortKeys === true ? defaultCompareFn : opts.sortKeys);
 	if (opts.flowLevel >= 0) visit(documents, (node, ctx) => {
 		if (ctx.depth < opts.flowLevel) return;
 		if (node.kind === "sequence" || node.kind === "mapping") node.style = COLLECTION_STYLE.FLOW;
 		return VISIT_SKIP;
 	});
-	if (opts.sortKeys) {
-		const compareFn = opts.sortKeys === true ? defaultCompareFn : opts.sortKeys;
-		visit(documents, (node) => {
-			if (node.kind !== "mapping") return;
-			node.items.sort((a, b) => compareFn(a.key.kind === "scalar" ? a.key.value : "", b.key.kind === "scalar" ? b.key.value : ""));
-		});
-	}
 	opts.transform(documents);
 	return present(documents, {
 		...pick(opts, Object.keys(DEFAULT_PRESENTER_OPTIONS)),
